@@ -411,6 +411,7 @@ export function clampDurationSeconds(value: number, min = 3, max = 180): number 
   return Math.max(min, Math.min(max, Math.round(value * 10) / 10));
 }
 
+export const RACE_MAX_DURATION_SEC = 900;
 export const RACE_2D_START_X = 86;
 export const RACE_2D_SPEED_PX_PER_SEC = 340;
 export const RACE_3D_SPEED_UNITS_PER_SEC = 5.4;
@@ -419,7 +420,7 @@ export const RACE_EVENT_INTERVAL_SEC = 1.55;
 
 /** Constant-speed 2D race distance (start to finish line) strictly proportional to duration. */
 export function computeRaceTrackDistance(durationSec: number): number {
-  const safeDur = clampDurationSeconds(durationSec, 5, 300);
+  const safeDur = clampDurationSeconds(durationSec, 5, RACE_MAX_DURATION_SEC);
   return Math.round(safeDur * RACE_2D_SPEED_PX_PER_SEC);
 }
 
@@ -429,19 +430,19 @@ export function computeRaceTrackLength(durationSec: number, _viewportWidth = 760
 
 /** Constant-speed 3D world track length strictly proportional to duration. */
 export function computeRace3DWorldLength(durationSec: number): number {
-  const safeDur = clampDurationSeconds(durationSec, 5, 300);
+  const safeDur = clampDurationSeconds(durationSec, 5, RACE_MAX_DURATION_SEC);
   return Math.round(safeDur * RACE_3D_SPEED_UNITS_PER_SEC * 10) / 10;
 }
 
 /** Number of boost pads scaled proportionally to duration so density stays constant. */
 export function computeRaceBoostCount(durationSec: number): number {
-  const safeDur = clampDurationSeconds(durationSec, 5, 300);
+  const safeDur = clampDurationSeconds(durationSec, 5, RACE_MAX_DURATION_SEC);
   return Math.max(3, Math.round(safeDur * RACE_BOOST_PADS_PER_SEC));
 }
 
 /** Expected number of timed random events at the constant per-second event cadence. */
 export function computeExpectedRaceEvents(durationSec: number): number {
-  const safeDur = clampDurationSeconds(durationSec, 5, 300);
+  const safeDur = clampDurationSeconds(durationSec, 5, RACE_MAX_DURATION_SEC);
   return Math.max(1, Math.floor(Math.max(0, safeDur - 1.4) / RACE_EVENT_INTERVAL_SEC));
 }
 

@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowLeft, Check, ExternalLink, Heart, Maximize2, Minimize2, Share2, Shuffle, ThumbsUp, Volume2, VolumeX} from 'lucide-react';
+import {ArrowLeft, Check, ExternalLink, GraduationCap, Heart, Maximize2, Minimize2, Share2, Shuffle, ThumbsUp, Volume2, VolumeX} from 'lucide-react';
 import {formatCompactCount} from '../utils/gameRanking';
 import {buildAppUrl, SITE_CANONICAL_URL} from '../utils/siteRoutes';
 import {AutoZoomFullscreenFrame} from './AutoZoomFullscreenFrame';
@@ -95,6 +95,11 @@ import {EduWordSearch} from '../games/classroom/EduWordSearch';
 import {EduMatchingPairs} from '../games/classroom/EduMatchingPairs';
 import {EduWordScramble} from '../games/classroom/EduWordScramble';
 import {EduTimerScoreboard} from '../games/classroom/EduTimerScoreboard';
+import {VN99_MAP} from '../data/vn99Games';
+import {Vn3DGames} from '../games/vn99/Vn3DGames';
+import {VnRelaxGames} from '../games/vn99/VnRelaxGames';
+import {VnReflexGames} from '../games/vn99/VnReflexGames';
+import {VnPhysicsAndOfficeGames} from '../games/vn99/VnPhysicsAndOfficeGames';
 import type {GameMeta} from '../types';
 
 interface GameStageProps {
@@ -115,6 +120,9 @@ interface GameStageProps {
   onPlayStart: (gameId: string) => void;
   onPickAnother: () => void;
   onSelectGame?: (gameId: string) => void;
+  classroomUiMode?: 'classroom' | 'game';
+  onSwitchClassroomUiMode?: (mode: 'classroom' | 'game') => void;
+  onSelectClassroomTool?: (gameId: string) => void;
 }
 
 export function GameStage({
@@ -135,12 +143,30 @@ export function GameStage({
   onPlayStart,
   onPickAnother,
   onSelectGame,
+  classroomUiMode = 'classroom',
+  onSwitchClassroomUiMode,
+  onSelectClassroomTool,
 }: GameStageProps) {
   const [view3D, setView3D] = useState(true);
   const [is2P, setIs2P] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [relatedPage, setRelatedPage] = useState(0);
   const stageRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    setRelatedPage(0);
+  }, [game.id]);
+
+  const visibleRelatedGames = (() => {
+    if (relatedGames.length <= 8) return relatedGames;
+    const start = (relatedPage * 8) % relatedGames.length;
+    const out: GameMeta[] = [];
+    for (let i = 0; i < 8; i++) {
+      out.push(relatedGames[(start + i) % relatedGames.length]);
+    }
+    return out;
+  })();
 
   const twoPlayerMode = TWO_PLAYER_MAP[game.id];
   const canonicalGameUrl = `${SITE_CANONICAL_URL.replace(/\/+$/, '')}/${game.id}`;
@@ -244,6 +270,14 @@ export function GameStage({
 
     if (twoPlayerMode && is2P) {
       return <TwoPlayerArena mode={twoPlayerMode} {...commonProps} />;
+    }
+
+    const vn99Spec = VN99_MAP.get(game.id);
+    if (vn99Spec) {
+      if (vn99Spec.engine === '3d') return <Vn3DGames gameId={game.id} {...commonProps} />;
+      if (vn99Spec.engine === 'relax') return <VnRelaxGames gameId={game.id} {...commonProps} />;
+      if (vn99Spec.engine === 'reflex') return <VnReflexGames gameId={game.id} {...commonProps} />;
+      return <VnPhysicsAndOfficeGames gameId={game.id} {...commonProps} />;
     }
 
     const mp3dMode = MP_3D_MAP[game.id];
@@ -656,19 +690,27 @@ export function GameStage({
     game.id === 'm-044' ||
     Boolean(ARCADE_3D_MAP[game.id]) ||
     Boolean(MP_3D_MAP[game.id]) ||
-    Boolean(PARTY_4P_MAP[game.id]);
+    Boolean(PARTY_4P_MAP[game.id]) ||
+    Boolean(VN99_MAP.get(game.id));
 
-  // All classroom tools launch directly inside the dedicated full-screen educational studio
-  if (game.category === 'lop-hoc') {
+  // Classroom tools launch inside ClassroomStudio when in 'classroom' mode, or normal GameStage when in 'game' mode
+  if (game.category === 'lop-hoc' && classroomUiMode === 'classroom') {
     return (
       <ClassroomStudio
         game={game}
+        baseUrl={baseUrl}
+        relatedGames={relatedGames.slice(0, 4)}
         isFavorite={isFavorite}
         muted={muted}
         onClose={onClose}
         onSelectGame={(nextId) => {
-          if (onSelectGame) onSelectGame(nextId);
+          if (onSelectClassroomTool) {
+            onSelectClassroomTool(nextId);
+          } else if (onSelectGame) {
+            onSelectGame(nextId);
+          }
         }}
+        onSwitchToGameUi={onSwitchClassroomUiMode ? () => onSwitchClassroomUiMode('game') : undefined}
         onToggleFavorite={onToggleFavorite}
         onToggleMute={onToggleMute}
         onPlayStart={onPlayStart}
@@ -776,6 +818,18 @@ export function GameStage({
             </div>
 
             <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {game.category === 'lop-hoc' && onSwitchClassroomUiMode && (
+                <button
+                  type="button"
+                  onClick={() => onSwitchClassroomUiMode('classroom')}
+                  aria-label="Chuyển sang giao diện Lớp học"
+                  title="Chuyển sang UI Lớp học"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#99d5ce] bg-[#e6f4f2] hover:bg-[#d5ece9] text-[#0f766e] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+                  <span>UI Lớp học</span>
+                </button>
+              )}
               {game.externalUrl && (
                 <a
                   href={game.externalUrl}
@@ -979,41 +1033,68 @@ export function GameStage({
         </div>
       )}
 
-      {/* Related games strip */}
-      {!isFullscreen && relatedGames.length > 0 && (
-        <section aria-labelledby="related-games-heading" className="mt-10">
-          <h2 id="related-games-heading" className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight mb-5">
-            Trò chơi tương tự
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {relatedGames.map((rel) => (
-              <a
-                key={rel.id}
-                href={buildAppUrl(`/${rel.id}`, baseUrl)}
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && onSelectGame) {
-                    e.preventDefault();
-                    onSelectGame(rel.id);
-                  }
-                }}
-                className="group block rounded-xl border border-hairline bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+      {/* Related games section */}
+      {!isFullscreen && visibleRelatedGames.length > 0 && (
+        <section aria-labelledby="related-games-heading" className="mt-10 pt-8 border-t border-hairline">
+          <div className="flex flex-wrap items-end justify-between gap-3 mb-5">
+            <div>
+              <h2 id="related-games-heading" className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight scroll-mt-24">
+                Trò chơi liên quan
+              </h2>
+              <p className="text-sm text-ink-muted mt-0.5">
+                Cùng thể loại {game.categoryLabel} và lối chơi tương đồng
+              </p>
+            </div>
+            {relatedGames.length > 8 && (
+              <button
+                type="button"
+                onClick={() => setRelatedPage((p) => p + 1)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-surface text-xs font-semibold text-ink hover:border-accent/50 hover:text-accent transition-colors cursor-pointer whitespace-nowrap"
               >
-                <div className="aspect-[360/210] overflow-hidden" style={{backgroundColor: rel.bgTone}}>
-                  <GameCoverMedia
-                    gameId={rel.id}
-                    coverImage={rel.coverImage}
-                    title={rel.title}
-                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
-                  />
-                </div>
-                <div className="p-3.5">
-                  <p className="text-[11px] text-ink-muted mb-0.5">{rel.categoryLabel}</p>
-                  <p className="font-display text-base font-bold text-ink group-hover:text-accent transition-colors truncate">
-                    {rel.title}
-                  </p>
-                </div>
-              </a>
-            ))}
+                <Shuffle className="w-3.5 h-3.5" />
+                <span>Đổi gợi ý</span>
+              </button>
+            )}
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
+            {visibleRelatedGames.map((rel) => {
+              const relIsVn99 = Boolean(VN99_MAP.get(rel.id)?.is3D);
+              const relIs3D = !relIsVn99 && (rel.duration.includes('3D') || rel.title.includes('3D'));
+              const relIsMulti = Boolean(rel.supports4P || rel.supports2P || rel.category === 'hai-nguoi');
+              return (
+                <a
+                  key={rel.id}
+                  href={buildAppUrl(`/${rel.id}`, baseUrl)}
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && onSelectGame) {
+                      e.preventDefault();
+                      onSelectGame(rel.id);
+                    }
+                  }}
+                  className="group block rounded-xl border border-hairline bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+                >
+                  <div className="relative aspect-[360/210] overflow-hidden" style={{backgroundColor: rel.bgTone}}>
+                    <GameCoverMedia
+                      gameId={rel.id}
+                      coverImage={rel.coverImage}
+                      title={rel.title}
+                      className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                    />
+                    {(relIs3D || relIsMulti) && (
+                      <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded bg-ink/85 text-paper text-[10px] font-bold tracking-wide">
+                        {relIs3D ? '3D' : rel.supports4P ? '4 người' : '2 người'}
+                      </span>
+                    )}
+                  </div>
+                  <div className="p-3">
+                    <p className="text-[11px] text-ink-muted mb-0.5 truncate">{rel.categoryLabel}</p>
+                    <p className="font-display text-sm sm:text-base font-bold text-ink group-hover:text-accent transition-colors truncate">
+                      {rel.title}
+                    </p>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </section>
       )}

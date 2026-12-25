@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   Bookmark,
   ExternalLink,
+  Gamepad2,
   HelpCircle,
   Maximize2,
   Minimize2,
@@ -14,16 +15,22 @@ import {
   X,
 } from 'lucide-react';
 import {CLASSROOM_GAMES, CLASSROOM_GROUPS} from '../data/externalClassroomGames';
+import {buildGameTags} from '../data/gameTags';
 import type {GameMeta} from '../types';
 import {matchesSearchQuery} from '../utils/search';
+import {buildAppUrl} from '../utils/siteRoutes';
 import {ExternalEmbedStage} from './ExternalEmbedStage';
+import {GameCoverMedia} from './GameIllustrations';
 
 interface ClassroomStudioProps {
   game: GameMeta;
+  baseUrl?: string;
+  relatedGames?: GameMeta[];
   isFavorite: boolean;
   muted: boolean;
   onClose: () => void;
   onSelectGame: (gameId: string) => void;
+  onSwitchToGameUi?: () => void;
   onToggleFavorite: (id: string) => void;
   onToggleMute: () => void;
   onPlayStart: (gameId: string) => void;
@@ -32,10 +39,13 @@ interface ClassroomStudioProps {
 
 export function ClassroomStudio({
   game,
+  baseUrl = '/',
+  relatedGames = [],
   isFavorite,
   muted,
   onClose,
   onSelectGame,
+  onSwitchToGameUi,
   onToggleFavorite,
   onToggleMute,
   onPlayStart,
@@ -58,7 +68,13 @@ export function ClassroomStudio({
       const items = CLASSROOM_GAMES.filter((item) => {
         if (item.classroomGroup !== group.id) return false;
         if (!q) return true;
-        return matchesSearchQuery(q, [item.title, item.description, group.title]);
+        return matchesSearchQuery(q, [
+          item.id,
+          item.title,
+          item.description,
+          group.title,
+          ...buildGameTags(item),
+        ]);
       });
       return {group, items};
     }).filter((entry) => entry.items.length > 0);
@@ -126,13 +142,13 @@ export function ClassroomStudio({
     };
   }, [onClose, focusMode, sidebarOpen, showGuide]);
 
-  // Trigger resize after sidebar animation/toggle so 3D/2D canvases fit cleanly
+  // Trigger resize after sidebar/presentation toggle so 3D/2D canvases fit cleanly
   useEffect(() => {
     const timer = window.setTimeout(() => {
       window.dispatchEvent(new Event('resize'));
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [sidebarOpen, game.id]);
+  }, [sidebarOpen, focusMode, game.id]);
 
   return (
     <div
@@ -140,6 +156,7 @@ export function ClassroomStudio({
       role="dialog"
       aria-modal="true"
       aria-label={`Không gian lớp học: ${game.title}`}
+      data-presenting={focusMode ? 'true' : undefined}
       className="classroom-studio fixed inset-0 z-50 w-screen h-screen flex flex-col overflow-hidden"
     >
       {/* Floating exit bar when in pure projector focus mode */}
@@ -147,12 +164,12 @@ export function ClassroomStudio({
         <button
           type="button"
           onClick={toggleFocusFullscreen}
-          aria-label="Hiện lại thanh công cụ"
-          title="Hiện thanh công cụ (Esc)"
+          aria-label="Thoát trình chiếu, hiện lại bảng thiết lập"
+          title="Hiện lại thanh công cụ và bảng thiết lập (Esc)"
           className="absolute top-3 right-3 z-40 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0f172a]/85 hover:bg-[#0f172a] text-white text-xs font-medium backdrop-blur-sm border border-white/15 shadow-sm transition-colors cursor-pointer whitespace-nowrap"
         >
           <Minimize2 className="w-3.5 h-3.5" />
-          <span>Hiện thanh công cụ</span>
+          <span>Thoát trình chiếu</span>
         </button>
       )}
 
@@ -203,6 +220,19 @@ export function ClassroomStudio({
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {onSwitchToGameUi && (
+              <button
+                type="button"
+                onClick={onSwitchToGameUi}
+                aria-label="Chuyển sang UI Game thông thường"
+                title="Chuyển sang giao diện Game thông thường"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-hairline bg-surface text-ink-muted hover:text-ink hover:bg-surface-muted text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Gamepad2 className="w-3.5 h-3.5 shrink-0" />
+                <span className="hidden sm:inline">UI Game</span>
+              </button>
+            )}
+
             {game.externalUrl && (
               <a
                 href={game.externalUrl}
@@ -260,7 +290,7 @@ export function ClassroomStudio({
               type="button"
               onClick={toggleFocusFullscreen}
               aria-label="Chế độ trình chiếu toàn màn hình"
-              title="Trình chiếu ẩn thanh công cụ"
+              title="Trình chiếu chỉ hiện phần xem trước, ẩn thanh công cụ và bảng thiết lập"
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" />
@@ -324,7 +354,7 @@ export function ClassroomStudio({
                 </div>
               </div>
 
-              <div className="flex-1 overflow-y-auto p-3 space-y-5">
+              <div className="flex-1 overflow-y-auto custom-scrollbar p-3 space-y-5">
                 {filteredGroups.length === 0 ? (
                   <p className="text-xs text-ink-muted text-center py-6">
                     Không tìm thấy công cụ phù hợp.
@@ -378,7 +408,9 @@ export function ClassroomStudio({
           className={`flex-1 min-w-0 min-h-0 flex flex-col ${
             game.externalUrl
               ? 'p-3 sm:p-4 overflow-hidden'
-              : 'overflow-y-auto overscroll-contain custom-scrollbar px-4 sm:px-6 lg:px-8 py-4 sm:py-6'
+              : `overflow-y-auto overscroll-contain custom-scrollbar px-4 sm:px-6 lg:px-8 ${
+                  focusMode ? 'pt-14 pb-5' : 'py-4 sm:py-6'
+                }`
           }`}
         >
           <div
@@ -397,6 +429,54 @@ export function ClassroomStudio({
               />
             ) : (
               children
+            )}
+            {!focusMode && !game.externalUrl && relatedGames.length > 0 && (
+              <section
+                aria-labelledby="classroom-related-heading"
+                data-presentation-hide="true"
+                className="mt-8 pt-6 border-t border-hairline"
+              >
+                <div className="flex items-baseline justify-between gap-2 mb-4">
+                  <h3 id="classroom-related-heading" className="font-display text-lg font-bold text-ink tracking-tight">
+                    Trò chơi liên quan
+                  </h3>
+                  {activeGroup && (
+                    <span className="text-xs text-ink-muted">
+                      Cùng nhóm {activeGroup.title}
+                    </span>
+                  )}
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+                  {relatedGames.slice(0, 4).map((rel) => (
+                    <a
+                      key={rel.id}
+                      href={buildAppUrl(`/${rel.id}`, baseUrl)}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                          e.preventDefault();
+                          onSelectGame(rel.id);
+                        }
+                      }}
+                      className="group block rounded-xl border border-hairline bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+                    >
+                      <div className="aspect-[360/200] overflow-hidden" style={{backgroundColor: rel.bgTone}}>
+                        <GameCoverMedia
+                          gameId={rel.id}
+                          coverImage={rel.coverImage}
+                          title={rel.title}
+                          className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                        />
+                      </div>
+                      <div className="p-2.5">
+                        <p className="text-[11px] text-ink-muted truncate">{rel.categoryLabel}</p>
+                        <p className="font-display text-sm font-bold text-ink group-hover:text-accent transition-colors truncate">
+                          {rel.title}
+                        </p>
+                      </div>
+                    </a>
+                  ))}
+                </div>
+              </section>
             )}
           </div>
         </main>

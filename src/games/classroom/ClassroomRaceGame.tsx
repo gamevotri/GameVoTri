@@ -6,6 +6,7 @@ import {
   RACE_2D_SPEED_PX_PER_SEC,
   RACE_2D_START_X,
   RACE_EVENT_INTERVAL_SEC,
+  RACE_MAX_DURATION_SEC,
   clampDurationSeconds,
   computeExpectedRaceEvents,
   computePackCohesionFactor,
@@ -116,7 +117,7 @@ const RACER_COLORS = [
   {color: '#f29f4b', accent: '#9e510b'},
 ];
 
-const QUICK_DURATIONS = [6, 10, 15, 25];
+const QUICK_DURATIONS = [10, 25, 60, 180, 900];
 
 export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: ClassroomRaceGameProps) {
   const isTrack = mode === 'duck' || mode === 'turtle';
@@ -331,7 +332,7 @@ export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: Classroom
         startedBeforeRef.current = true;
         onPlayStart();
       }
-      const safeDur = clampDurationSeconds(durationRef.current, 5, 180);
+      const safeDur = clampDurationSeconds(durationRef.current, 5, RACE_MAX_DURATION_SEC);
       trackLenRef.current = computeRaceTrackLength(safeDur, 760);
       cameraXRef.current = 0;
       racersRef.current = buildRacers(rosterForHeat);
@@ -545,7 +546,7 @@ export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: Classroom
 
       if (phaseRef.current === 'running') {
         elapsedRef.current += dt;
-        const targetDur = clampDurationSeconds(durationRef.current, 5, 180);
+        const targetDur = clampDurationSeconds(durationRef.current, 5, RACE_MAX_DURATION_SEC);
 
         if (isTrack) {
           const raceDist = Math.max(1, trackLen - startWorldX);
@@ -1672,14 +1673,22 @@ export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: Classroom
                   id="race-duration-input"
                   type="number"
                   min={5}
-                  max={180}
+                  max={RACE_MAX_DURATION_SEC}
                   value={durationSec}
                   disabled={phase === 'running'}
                   onChange={(e) =>
-                    setDurationSec(clampDurationSeconds(Number(e.target.value) || 10, 5, 180))
+                    setDurationSec(
+                      clampDurationSeconds(Number(e.target.value) || 10, 5, RACE_MAX_DURATION_SEC),
+                    )
                   }
-                  className="w-16 rounded-md border border-hairline bg-paper px-2 py-1 font-mono text-center font-semibold text-ink"
+                  className="w-20 rounded-md border border-hairline bg-paper px-2 py-1 font-mono text-center font-semibold text-ink"
                 />
+                {durationSec >= 60 && (
+                  <span className="text-[11px] text-ink-muted tabular-nums whitespace-nowrap">
+                    ({Math.floor(durationSec / 60)}p
+                    {durationSec % 60 > 0 ? ` ${Math.round(durationSec % 60)}s` : ''})
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -1688,8 +1697,8 @@ export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: Classroom
             <input
               type="range"
               min={5}
-              max={120}
-              value={Math.min(120, durationSec)}
+              max={RACE_MAX_DURATION_SEC}
+              value={durationSec}
               disabled={phase === 'running'}
               aria-label="Điều chỉnh thời gian đua"
               onChange={(e) => setDurationSec(Number(e.target.value))}
@@ -1702,13 +1711,13 @@ export function ClassroomRaceGame({mode, muted, onScore, onPlayStart}: Classroom
                   type="button"
                   disabled={phase === 'running'}
                   onClick={() => setDurationSec(sec)}
-                  className={`px-2 py-0.5 rounded font-medium cursor-pointer ${
+                  className={`px-2 py-0.5 rounded font-medium cursor-pointer whitespace-nowrap ${
                     durationSec === sec
                       ? 'bg-ink text-white'
                       : 'bg-surface-muted text-ink-muted hover:text-ink'
                   }`}
                 >
-                  {sec}s
+                  {sec >= 60 ? `${sec / 60}p` : `${sec}s`}
                 </button>
               ))}
             </div>

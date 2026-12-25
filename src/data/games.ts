@@ -13,6 +13,8 @@ import {CUSTOM_EXTERNAL_GAMES} from './externalCustomGames';
 import {CLASSROOM_GAMES} from './externalClassroomGames';
 import {MP_3D_GAMES} from './multiplayer3D';
 import {PARTY_4P_GAMES} from './party4P3D';
+import {VN99_GAMES, VN99_MAP} from './vn99Games';
+import {buildGameTags} from './gameTags';
 
 export const CATEGORY_LABELS: Record<GameCategory, string> = {
   'vo-tri': 'Vô tri',
@@ -521,6 +523,7 @@ const RAW_GAMES: GameMeta[] = [
   ...CLASSROOM_GAMES,
   ...MP_3D_GAMES,
   ...PARTY_4P_GAMES,
+  ...VN99_GAMES,
 ];
 
 const TWO_PLAYER_IDS = new Set([
@@ -544,7 +547,7 @@ const TWO_PLAYER_IDS = new Set([
 
 export const GAMES: GameMeta[] = RAW_GAMES.map((g, idx) => {
   let next: GameMeta = {...g, bgTone: makeUniqueBgTone(idx)};
-  if ((STANDALONE_3D.has(g.id) || THREE_UPGRADE_MAP[g.id] || ARCADE_3D_MAP[g.id]) && !next.duration.startsWith('3D')) {
+  if ((STANDALONE_3D.has(g.id) || THREE_UPGRADE_MAP[g.id] || ARCADE_3D_MAP[g.id] || VN99_MAP.get(g.id)?.is3D) && !next.duration.startsWith('3D')) {
     next = {...next, duration: `3D · ${next.duration}`};
   }
   if (TWO_PLAYER_IDS.has(g.id)) {
@@ -556,7 +559,7 @@ export const GAMES: GameMeta[] = RAW_GAMES.map((g, idx) => {
         : `${next.categoryLabel} · 2 người`,
     };
   }
-  return next;
+  return {...next, tags: buildGameTags(next)};
 });
 
 export function formatScore(score: number | undefined, unit: string): string {

@@ -190,7 +190,7 @@ export function ClassroomBingoGame({muted, onScore, onPlayStart}: MiniGameProps)
         )}
 
         {/* Bingo Card */}
-        <div className="rounded-2xl border-2 border-ink bg-surface p-4 shadow-xs">
+        <div className="rounded-2xl border-2 border-ink bg-surface p-4 shadow-xs w-full max-w-[620px] mx-auto">
           <div className="flex items-center justify-between mb-3">
             <div className="font-display text-2xl font-extrabold tracking-widest text-accent">
               BINGO
@@ -740,7 +740,10 @@ export function ClassroomMultipleChoiceGame({muted, onScore, onPlayStart}: MiniG
       </div>
 
       {showAddForm && (
-        <div className="rounded-xl border border-hairline bg-surface p-4 space-y-3">
+        <div
+          data-presentation-hide="true"
+          className="rounded-xl border border-hairline bg-surface p-4 space-y-3"
+        >
           <input
             type="text"
             value={newPrompt}

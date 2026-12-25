@@ -24,8 +24,16 @@ export function compactSearchText(input: string): string {
 }
 
 /**
- * Returns true if the query matches any provided field either with accent-insensitive
- * phrase matching or space-insensitive compact matching.
+ * Strips spaces and ID separators (- _ . : /) so queries like "vn02", "vn 02",
+ * "m044", or "clsfishing" match game IDs cleanly.
+ */
+export function compactIdText(input: string): string {
+  return normalizeSearchText(input).replace(/[\s\-_.:/]+/g, '');
+}
+
+/**
+ * Returns true if the query matches any provided field (ID, title, description, tags)
+ * with accent-insensitive phrase matching, space-insensitive matching, or ID-separator-insensitive matching.
  */
 export function matchesSearchQuery(
   query: string,
@@ -34,14 +42,33 @@ export function matchesSearchQuery(
   const normQuery = normalizeSearchText(query);
   if (!normQuery) return true;
   const compactQuery = normQuery.replace(/\s+/g, '');
+  const idQuery = compactIdText(query);
 
-  for (const field of fields) {
+  for (let i = 0; i < fields.length; i++) {
+    const field = fields[i];
     if (!field) continue;
     const normField = normalizeSearchText(field);
     if (normField.includes(normQuery)) return true;
     if (compactQuery && normField.replace(/\s+/g, '').includes(compactQuery)) {
       return true;
     }
+    if (idQuery && i === 0 && compactIdText(field).includes(idQuery)) {
+      return true;
+    }
   }
   return false;
+}
+
+/**
+ * Returns matching tags from a game's tag list for a search query.
+ */
+export function getMatchedTags(query: string, tags?: readonly string[]): string[] {
+  if (!tags || tags.length === 0) return [];
+  const normQuery = normalizeSearchText(query);
+  if (!normQuery) return [];
+  const compactQuery = normQuery.replace(/\s+/g, '');
+  return tags.filter((tag) => {
+    const normTag = normalizeSearchText(tag);
+    return normTag.includes(normQuery) || (compactQuery.length > 0 && normTag.replace(/\s+/g, '').includes(compactQuery));
+  });
 }

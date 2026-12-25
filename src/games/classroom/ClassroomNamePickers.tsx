@@ -1502,6 +1502,10 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
   const batchRef = useRef<string[]>([]);
   const batchTargetRef = useRef(1);
   const recastTimerRef = useRef<number | null>(null);
+  const splashesRef = useRef<Array<{x: number; y: number; vx: number; vy: number; r: number; alpha: number}>>([]);
+  const ripplesRef = useRef<Array<{x: number; rx: number; alpha: number}>>([]);
+  const biteStageRef = useRef(0);
+  const breachDoneRef = useRef(false);
 
   const fishDurationRef = useRef(fishDurationSec);
   fishDurationRef.current = fishDurationSec;
@@ -1551,6 +1555,8 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
     const chosen = uncaught[Math.floor(Math.random() * uncaught.length)];
     targetFishRef.current = chosen;
     aimTimerRef.current = 0;
+    biteStageRef.current = 0;
+    breachDoneRef.current = false;
     const safeDur = clampDurationSeconds(fishDurationRef.current, 1, 15);
     aimDurationRef.current = Math.max(0.55, Math.min(safeDur * 0.6, batchRef.current.length === 0 ? safeDur * 0.6 : 1.1));
     stateRef.current = 'aiming';
@@ -1659,17 +1665,64 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
         }
       }
 
-      // Aiming phase: sonar reticle moves onto the target fish
+      const spawn2DSplash = (sx: number, intensity = 1) => {
+        const drops = Math.round(14 * intensity);
+        for (let i = 0; i < drops; i++) {
+          const ang = -Math.PI * (0.12 + Math.random() * 0.76);
+          const spd = (80 + Math.random() * 145) * intensity;
+          splashesRef.current.push({
+            x: sx + (Math.random() - 0.5) * 14,
+            y: 86,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            r: 2.2 + Math.random() * 3.2,
+            alpha: 0.95,
+          });
+        }
+        ripplesRef.current.push({x: sx, rx: 10, alpha: 0.9});
+      };
+
+      // Update splash droplets & surface ripples
+      splashesRef.current = splashesRef.current.filter((s) => {
+        s.vy += 420 * dt;
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        s.alpha -= 1.45 * dt;
+        return s.alpha > 0.05 && s.y <= 112;
+      });
+      ripplesRef.current = ripplesRef.current.filter((r) => {
+        r.rx += 72 * dt;
+        r.alpha -= 1.1 * dt;
+        return r.alpha > 0.05;
+      });
+
+      // Aiming phase: sonar reticle moves onto the target fish & triggers bite tug
+      let tension = 0;
       if (stateRef.current === 'aiming' && targetFishRef.current) {
         const tf = targetFishRef.current;
         aimTimerRef.current += dt;
         const p = Math.min(1, aimTimerRef.current / aimDurationRef.current);
-        hookXRef.current += (tf.x - hookXRef.current) * Math.min(1, dt * 8);
-        hookYRef.current += (tf.y - hookYRef.current) * Math.min(1, dt * 6.5);
+        const biting = p > 0.5;
+        const jerkX = biting ? Math.sin(now * 0.032) * 10 : 0;
+        const jerkY = biting ? Math.cos(now * 0.028) * 7 : 0;
+        hookXRef.current += (tf.x + jerkX - hookXRef.current) * Math.min(1, dt * 10);
+        hookYRef.current += (tf.y + jerkY - hookYRef.current) * Math.min(1, dt * 8);
+
+        if (p > 0.52 && biteStageRef.current === 0) {
+          biteStageRef.current = 1;
+          spawn2DSplash(hookXRef.current, 0.85);
+          playSound('pop', mutedRef.current);
+        } else if (p > 0.8 && biteStageRef.current === 1) {
+          biteStageRef.current = 2;
+          spawn2DSplash(hookXRef.current, 1.0);
+        }
+        tension = biting ? 0.72 : 0.15;
+
         if (p >= 1) {
           tf.caught = true;
           stateRef.current = 'reeling';
           setFishingState('reeling');
+          spawn2DSplash(hookXRef.current, 1.25);
           playSound('pop', mutedRef.current);
         }
       } else if (stateRef.current === 'reeling' && targetFishRef.current) {
@@ -1677,12 +1730,18 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
         const safeDur = clampDurationSeconds(fishDurationRef.current, 1, 15);
         const reelSpeed = Math.max(150, 320 / Math.max(0.8, safeDur * 0.45));
         hookYRef.current -= reelSpeed * dt;
-        hookXRef.current += (W / 2 - hookXRef.current) * Math.min(1, dt * 4);
+        hookXRef.current += (W / 2 - hookXRef.current) * Math.min(1, dt * 4) + Math.sin(now * 0.03) * 1.4;
         tf.x = hookXRef.current;
         tf.y = hookYRef.current + 12;
+        tension = 1.0;
 
-        if (hookYRef.current <= 80) {
-          hookYRef.current = 80;
+        if (!breachDoneRef.current && hookYRef.current <= 94) {
+          breachDoneRef.current = true;
+          spawn2DSplash(hookXRef.current, 1.45);
+        }
+
+        if (hookYRef.current <= 76) {
+          hookYRef.current = 76;
           const caughtName = tf.name;
           targetFishRef.current = null;
           batchRef.current = [...batchRef.current, caughtName];
@@ -1728,6 +1787,15 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
       }
       ctx.stroke();
 
+      // Splash ripple rings on surface
+      for (const r of ripplesRef.current) {
+        ctx.strokeStyle = `rgba(255,255,255,${r.alpha.toFixed(2)})`;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(r.x, 86, r.rx, r.rx * 0.25, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
       // Rising bubbles
       for (const b of bubblesRef.current) {
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
@@ -1739,22 +1807,57 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
         ctx.stroke();
       }
 
-      // Fishing rod line & hook
-      ctx.strokeStyle = '#1a1917';
-      ctx.lineWidth = 2.4;
+      // Curved fishing rod reacting to bite tension ("cá giật dây")
+      const tugShake = tension > 0.3 ? Math.sin(now * 0.036) * 6 * tension : 0;
+      const rodTipX = W * 0.52 + tension * 18 + tugShake * 0.5;
+      const rodTipY = 18 + tension * 28 + Math.abs(tugShake);
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 5;
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.moveTo(W / 2, 0);
-      ctx.lineTo(hookXRef.current, stateRef.current === 'idle' ? 56 : hookYRef.current);
+      ctx.moveTo(W * 0.84, 0);
+      ctx.quadraticCurveTo(W * 0.68, 6 + tension * 10, rodTipX, rodTipY);
+      ctx.stroke();
+      ctx.fillStyle = '#d99b26';
+      ctx.beginPath();
+      ctx.arc(rodTipX, rodTipY, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Vibrating fishing line & hook
+      const endHookY = stateRef.current === 'idle' ? 58 : hookYRef.current;
+      const midLineX = (rodTipX + hookXRef.current) / 2 + (tension > 0.3 ? Math.sin(now * 0.055) * 6 * tension : 0);
+      const midLineY = (rodTipY + endHookY) / 2 + (1 - tension) * 10;
+      ctx.strokeStyle = '#1a1917';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(rodTipX, rodTipY);
+      ctx.quadraticCurveTo(midLineX, midLineY, hookXRef.current, endHookY);
       ctx.stroke();
 
-      // Bobber at water surface
+      // Bobber at water surface (dips & shakes sharply when fish bites)
+      const bobberX = stateRef.current === 'idle' ? W * 0.52 : hookXRef.current;
+      const bobberY =
+        tension > 0.5 && stateRef.current === 'aiming'
+          ? 93 + Math.sin(now * 0.035) * 5
+          : 86 + Math.sin(now * 0.005) * 2;
       ctx.fillStyle = '#e04626';
       ctx.strokeStyle = '#1a1917';
       ctx.lineWidth = 1.8;
       ctx.beginPath();
-      ctx.arc(W / 2, 86 + Math.sin(now * 0.005) * 2, 6, 0, Math.PI * 2);
+      ctx.arc(bobberX, bobberY, 6, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+
+      // Water splash droplets ("nước bắn")
+      for (const s of splashesRef.current) {
+        ctx.fillStyle = `rgba(224,247,255,${s.alpha.toFixed(2)})`;
+        ctx.strokeStyle = `rgba(41,110,148,${(s.alpha * 0.65).toFixed(2)})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
 
       // Fishes
       for (const f of fishes) {
@@ -1763,6 +1866,9 @@ export function ClassroomFishingGame({muted, onScore, onPlayStart}: MiniGameProp
         const fy = f.caught ? f.y : f.y + Math.sin(f.phase) * 3;
         ctx.save();
         ctx.translate(f.x, fy);
+        if (f.caught) {
+          ctx.rotate(Math.sin(now * 0.035) * 0.35);
+        }
         ctx.scale(dir, 1);
 
         ctx.fillStyle = '#f2cf7e';

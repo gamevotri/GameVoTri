@@ -109,19 +109,21 @@ test('formatTimerSeconds formats mm:ss and hh:mm:ss', () => {
 });
 
 test('custom duration clamping and long scrolling race track keep finish line off-screen at start', () => {
-  assert.equal(clampDurationSeconds(1, 5, 180), 5);
-  assert.equal(clampDurationSeconds(250, 5, 180), 180);
-  assert.equal(clampDurationSeconds(27.4, 5, 180), 27.4);
+  assert.equal(clampDurationSeconds(1, 5, 900), 5);
+  assert.equal(clampDurationSeconds(1200, 5, 900), 900);
+  assert.equal(clampDurationSeconds(27.4, 5, 900), 27.4);
 
   const shortTrack = computeRaceTrackLength(10, 760);
   const longTrack = computeRaceTrackLength(45, 760);
   assert.ok(longTrack > shortTrack);
 
-  // Exact constant-speed proportionality across durations (2x duration => 2x distance, 2x 3D length, ~2x boosts & events)
+  // Exact constant-speed proportionality across durations up to 900s (15 min)
   assert.equal(computeRaceTrackDistance(20), computeRaceTrackDistance(10) * 2);
   assert.equal(computeRaceTrackDistance(30), computeRaceTrackDistance(10) * 3);
+  assert.equal(computeRaceTrackDistance(900), computeRaceTrackDistance(100) * 9);
   assert.equal(computeRace3DWorldLength(20), computeRace3DWorldLength(10) * 2);
   assert.equal(computeRace3DWorldLength(30), computeRace3DWorldLength(10) * 3);
+  assert.equal(computeRace3DWorldLength(900), computeRace3DWorldLength(100) * 9);
   assert.ok(computeRaceBoostCount(20) > computeRaceBoostCount(10));
   assert.ok(computeRaceBoostCount(60) >= computeRaceBoostCount(20) * 2.5);
   assert.ok(computeExpectedRaceEvents(20) > computeExpectedRaceEvents(10));

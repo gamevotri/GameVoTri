@@ -26,9 +26,11 @@ import {BrandLogo} from './components/BrandLogo';
 import {FeaturedLeaderboard} from './components/FeaturedLeaderboard';
 import {GameCoverMedia, HeroArcadeIllustration} from './components/GameIllustrations';
 import {GameStage} from './components/GameStage';
+import {NavbarSearch, rankSearchResults} from './components/NavbarSearch';
 import {SiteInfoPage} from './components/SiteInfoPage';
 import {TournamentView} from './components/TournamentView';
 import {CLASSROOM_GAMES, CLASSROOM_GROUPS} from './data/externalClassroomGames';
+import {GAME_TAG_SUGGESTIONS} from './data/gameTags';
 import {formatScore, GAMES} from './data/games';
 import {testFirestoreConnection} from './lib/firebase';
 import {fetchTopGameStats, recordGlobalPlay, toggleGlobalLike} from './lib/gameStats';
@@ -36,7 +38,8 @@ import {loadProgress, resetProgress, saveProgress} from './lib/storage';
 import type {GameProgress} from './lib/storage';
 import type {ClassroomGroupId, FilterKey, GameMeta, GameStatEntry, RankingMode, SortKey} from './types';
 import {buildLeaderboardEntries, computeRankingScore, formatCompactCount} from './utils/gameRanking';
-import {matchesSearchQuery} from './utils/search';
+import {getRelatedGames} from './utils/relatedGames';
+import {getMatchedTags, matchesSearchQuery} from './utils/search';
 import {
   APP_NAV_ROUTES,
   buildAppUrl,
@@ -98,6 +101,9 @@ export default function App() {
   const [multiplayerScope, setMultiplayerScope] = useState<'all' | '2p' | '4p'>('all');
   const [sortBy, setSortBy] = useState<SortKey>('featured');
   const [searchQuery, setSearchQuery] = useState('');
+  const [navbarQuery, setNavbarQuery] = useState('');
+  const [searchResultsQuery, setSearchResultsQuery] = useState<string | null>(null);
+  const [classroomUiMode, setClassroomUiMode] = useState<'classroom' | 'game'>('classroom');
   const [visibleCount, setVisibleCount] = useState(24);
   const [activeGameId, setActiveGameId] = useState<string | null>(() =>
     typeof window !== 'undefined'
@@ -129,8 +135,12 @@ export default function App() {
       ? getDocumentTitleForGame(activeGameMeta.title)
       : activePage
         ? getDocumentTitleForPage(activePage)
-        : getDocumentTitleForAppPage(activeAppPage);
-  }, [activeGameMeta, activePage, activeAppPage]);
+        : searchResultsQuery !== null
+          ? searchResultsQuery
+            ? `Tìm kiếm: ${searchResultsQuery} — Game Vô Tri`
+            : 'Tìm kiếm trò chơi — Game Vô Tri'
+          : getDocumentTitleForAppPage(activeAppPage);
+  }, [activeGameMeta, activePage, activeAppPage, searchResultsQuery]);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -320,10 +330,19 @@ export default function App() {
   }, [updateProgress]);
 
   const openGamePage = useCallback(
-    (gameId: string) => {
+    (gameId: string, options?: {uiMode?: 'classroom' | 'game'}) => {
+      const fromClassroomMenu =
+        !activeGameId &&
+        !activePage &&
+        searchResultsQuery === null &&
+        (activeAppPage === 'classroom' || (activeAppPage === 'home' && filter === 'lop-hoc'));
+      const nextUiMode: 'classroom' | 'game' =
+        options?.uiMode ?? (fromClassroomMenu ? 'classroom' : 'game');
+
       if (!activeGameId && !activePage) {
         lastListPageRef.current = activeAppPage;
       }
+      setClassroomUiMode(nextUiMode);
       setActivePage(null);
       setActiveGameId(gameId);
       if (typeof window !== 'undefined') {
@@ -334,14 +353,14 @@ export default function App() {
         window.scrollTo({top: 0, behavior: 'smooth'});
       }
     },
-    [activeGameId, activePage, activeAppPage],
+    [activeGameId, activePage, activeAppPage, filter, searchResultsQuery],
   );
 
   const handlePickRandom = useCallback(
     (excludeId?: string | null) => {
       const pool = GAMES.filter((g) => g.id !== excludeId);
       const chosen = pool[Math.floor(Math.random() * pool.length)] || GAMES[0];
-      openGamePage(chosen.id);
+      openGamePage(chosen.id, {uiMode: 'game'});
     },
     [openGamePage],
   );
@@ -351,11 +370,28 @@ export default function App() {
     setConfirmReset(false);
   };
 
+  const openSearchResults = useCallback((rawQuery: string) => {
+    const q = rawQuery.trim();
+    setNavbarQuery(rawQuery);
+    setActiveGameId(null);
+    setActivePage(null);
+    setSearchResultsQuery(q);
+    setVisibleCount(24);
+    if (typeof window !== 'undefined') {
+      const targetUrl = buildAppUrl('/', BASE_URL);
+      if (window.location.pathname !== targetUrl || window.location.hash) {
+        window.history.pushState({search: q}, '', targetUrl);
+      }
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  }, []);
+
   const navigateToAppPage = useCallback((pageId: AppPageId) => {
     const route = getAppRouteConfig(pageId);
     lastListPageRef.current = pageId;
     setActiveGameId(null);
     setActivePage(null);
+    setSearchResultsQuery(null);
     setActiveAppPage(pageId);
     setSearchQuery('');
     setVisibleCount(24);
@@ -374,8 +410,21 @@ export default function App() {
   }, []);
 
   const closeGamePage = useCallback(() => {
+    if (searchResultsQuery !== null) {
+      setActiveGameId(null);
+      setActivePage(null);
+      if (typeof window !== 'undefined') {
+        const route = getAppRouteConfig(lastListPageRef.current || 'home');
+        const targetUrl = buildAppUrl(route.path, BASE_URL);
+        if (window.location.pathname !== targetUrl || window.location.hash) {
+          window.history.pushState({search: searchResultsQuery}, '', targetUrl);
+        }
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+      return;
+    }
     navigateToAppPage(lastListPageRef.current || 'home');
-  }, [navigateToAppPage]);
+  }, [searchResultsQuery, navigateToAppPage]);
 
   const navigateToTournament = useCallback(() => {
     navigateToAppPage('tournament');
@@ -384,6 +433,7 @@ export default function App() {
   const navigateToPage = useCallback((pageId: SitePageId) => {
     const route = getRouteConfig(pageId);
     setActiveGameId(null);
+    setSearchResultsQuery(null);
     setActivePage(pageId);
     if (typeof window !== 'undefined') {
       const targetUrl = buildAppUrl(route.path, BASE_URL);
@@ -398,6 +448,7 @@ export default function App() {
     lastListPageRef.current = 'home';
     setActiveGameId(null);
     setActivePage(null);
+    setSearchResultsQuery(null);
     setActiveAppPage('home');
     setFilter('all');
     if (typeof window !== 'undefined') {
@@ -449,10 +500,12 @@ export default function App() {
       const q = searchQuery.trim();
       if (!q) return true;
       return matchesSearchQuery(q, [
+        game.id,
         game.title,
         game.description,
         game.categoryLabel,
         game.sourceLabel,
+        ...(game.tags ?? []),
       ]);
     },
     [searchQuery],
@@ -521,9 +574,22 @@ export default function App() {
     );
   }, [progress.favorites, filterBySearch, sortGameList]);
 
+  const classroomGamesCatalog = useMemo(
+    () => GAMES.filter((game) => game.category === 'lop-hoc'),
+    [],
+  );
+
   const classroomFilteredGames = useMemo(() => {
-    return CLASSROOM_GAMES.filter((game) => filterBySearch(game));
-  }, [filterBySearch]);
+    return classroomGamesCatalog.filter((game) => filterBySearch(game));
+  }, [classroomGamesCatalog, filterBySearch]);
+
+  const searchResultsGamesList = useMemo(() => {
+    if (searchResultsQuery === null) return [];
+    const base = searchResultsQuery.trim()
+      ? rankSearchResults(GAMES, searchResultsQuery)
+      : shuffledGames;
+    return sortBy === 'featured' ? base : sortGameList(base);
+  }, [searchResultsQuery, shuffledGames, sortBy, sortGameList]);
 
   const totalAsmrCount = useMemo(() => GAMES.filter((g) => g.category === 'asmr').length, []);
   const total2PCount = useMemo(
@@ -542,11 +608,10 @@ export default function App() {
 
   const activeGame: GameMeta | undefined = activeGameMeta;
 
-  const relatedGamesForActive = useMemo(() => {
-    if (!activeGame) return [];
-    const sameCat = GAMES.filter((g) => g.category === activeGame.category && g.id !== activeGame.id);
-    return sameCat.slice(0, 6);
-  }, [activeGame]);
+  const relatedGamesForActive = useMemo(
+    () => getRelatedGames(activeGame, GAMES, {limit: 24}),
+    [activeGame],
+  );
 
   const totalPlays = Object.values(progress.playCounts).reduce((sum, n) => sum + n, 0);
   const localGamesCount = GAMES.filter((g) => !g.externalUrl).length;
@@ -692,22 +757,22 @@ export default function App() {
     <div className="min-h-screen flex flex-col bg-paper text-ink">
       {/* Top Bar — Wordmark · 7 distinct page links · primary random action */}
       <header className="sticky top-0 z-30 bg-paper/95 backdrop-blur-sm border-b border-hairline">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4 lg:gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 md:py-0 md:h-16 flex flex-wrap md:flex-nowrap items-center justify-between gap-x-3 gap-y-2 lg:gap-5">
           <a
             href={buildAppUrl('/', BASE_URL)}
             onClick={(e) => {
               e.preventDefault();
               navigateToHome();
             }}
-            className="group inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-lg"
+            className="order-1 group inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper rounded-lg"
             aria-label="Game Vô Tri — Trang chủ"
           >
             <BrandLogo size="header" />
           </a>
 
-          <nav aria-label="Điều hướng chính" className="hidden lg:flex items-center gap-4 xl:gap-5 text-sm font-medium text-ink-muted">
+          <nav aria-label="Điều hướng chính" className="hidden lg:flex order-2 items-center gap-3.5 xl:gap-5 text-sm font-medium text-ink-muted">
             {APP_NAV_ROUTES.map((route) => {
-              const active = !activePage && activeAppPage === route.id;
+              const active = !activePage && searchResultsQuery === null && activeAppPage === route.id;
               return (
                 <a
                   key={route.id}
@@ -736,10 +801,20 @@ export default function App() {
             })}
           </nav>
 
+          <NavbarSearch
+            games={GAMES}
+            value={navbarQuery}
+            onChange={setNavbarQuery}
+            onSubmitSearch={openSearchResults}
+            onSelectGame={(id) => openGamePage(id, {uiMode: 'game'})}
+            onSelectTag={(tag) => openSearchResults(tag)}
+            className="order-4 basis-full md:order-3 md:basis-auto md:flex-1 lg:flex-none md:max-w-xs lg:w-48 xl:w-60"
+          />
+
           <button
             type="button"
             onClick={() => handlePickRandom(activeGameId)}
-            className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="order-2 md:order-4 inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Shuffle className="w-4 h-4" />
             <span className="hidden sm:inline">Chơi ngẫu nhiên</span>
@@ -753,7 +828,7 @@ export default function App() {
           className="lg:hidden border-t border-hairline/70 px-4 sm:px-8 py-2 flex items-center gap-1.5 overflow-x-auto"
         >
           {APP_NAV_ROUTES.map((route) => {
-            const active = !activePage && activeAppPage === route.id;
+            const active = !activePage && searchResultsQuery === null && activeAppPage === route.id;
             return (
               <a
                 key={route.id}
@@ -791,6 +866,8 @@ export default function App() {
             likeCount={getDisplayLikes(activeGame.id)}
             playCount={getDisplayPlays(activeGame.id)}
             muted={progress.muted}
+            classroomUiMode={classroomUiMode}
+            onSwitchClassroomUiMode={setClassroomUiMode}
             onClose={closeGamePage}
             onToggleFavorite={handleToggleFavorite}
             onToggleLike={handleToggleLike}
@@ -798,7 +875,8 @@ export default function App() {
             onScore={handleScore}
             onPlayStart={handlePlayStart}
             onPickAnother={() => handlePickRandom(activeGame.id)}
-            onSelectGame={(nextId) => openGamePage(nextId)}
+            onSelectGame={(nextId) => openGamePage(nextId, {uiMode: 'game'})}
+            onSelectClassroomTool={(nextId) => openGamePage(nextId, {uiMode: 'classroom'})}
           />
         ) : activePage ? (
           <SiteInfoPage
@@ -812,6 +890,148 @@ export default function App() {
             onNavigatePage={navigateToPage}
             onBackHome={() => navigateToHome()}
           />
+        ) : searchResultsQuery !== null ? (
+          <section aria-label="Kết quả tìm kiếm trò chơi" className="max-w-6xl mx-auto px-5 sm:px-8 pt-10 sm:pt-12 pb-20">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 pb-6 border-b border-hairline mb-6">
+              <div>
+                <p className="text-xs font-semibold text-accent mb-2">Tìm kiếm toàn bộ kho {GAMES.length} trò chơi</p>
+                <h1 className="font-display font-bold text-ink tracking-tight text-2xl sm:text-4xl">
+                  {searchResultsQuery.trim()
+                    ? `Kết quả cho "${searchResultsQuery.trim()}"`
+                    : 'Tìm kiếm theo tên, ID hoặc tag'}
+                </h1>
+                <p className="text-sm text-ink-muted mt-1.5">
+                  Tìm thấy <strong className="text-ink tabular-nums">{searchResultsGamesList.length}</strong> trò chơi phù hợp (hỗ trợ không dấu, mã ID như <code className="font-mono text-ink">vn02</code>, <code className="font-mono text-ink">m007</code> và tag).
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigateToHome()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-hairline bg-surface hover:bg-surface-muted text-sm font-medium text-ink cursor-pointer self-start md:self-auto whitespace-nowrap"
+              >
+                <span>Quay lại Trang chủ</span>
+              </button>
+            </div>
+
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div className="relative flex-1 max-w-lg">
+                <Search className="w-4 h-4 text-ink-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={searchResultsQuery}
+                  onChange={(e) => {
+                    const next = e.target.value;
+                    setSearchResultsQuery(next);
+                    setNavbarQuery(next);
+                    setVisibleCount(24);
+                  }}
+                  placeholder="Nhập tên, không dấu, ID (vd: vn02, m007) hoặc tag..."
+                  aria-label="Lọc lại kết quả tìm kiếm"
+                  className="w-full pl-9 pr-9 py-2.5 text-sm rounded-lg border border-hairline bg-surface focus:outline-none focus:ring-2 focus:ring-accent/35"
+                />
+                {searchResultsQuery && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchResultsQuery('');
+                      setNavbarQuery('');
+                    }}
+                    aria-label="Xóa từ khóa kết quả"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-ink-muted hover:text-ink cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as SortKey)}
+                aria-label="Sắp xếp kết quả tìm kiếm"
+                className="px-3 py-2.5 text-sm rounded-lg border border-hairline bg-surface text-ink focus:outline-none focus:ring-2 focus:ring-accent/35 cursor-pointer"
+              >
+                <option value="featured">Liên quan nhất</option>
+                <option value="most-played">Chơi nhiều nhất</option>
+                <option value="most-liked">Thích nhiều nhất</option>
+                <option value="title">Tên A–Z</option>
+              </select>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-1.5 mb-8">
+              <span className="text-xs text-ink-muted mr-1">Gợi ý nhanh:</span>
+              {GAME_TAG_SUGGESTIONS.slice(0, 14).map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => openSearchResults(tag)}
+                  className={`px-2.5 py-1 rounded-md border text-xs font-medium transition-colors cursor-pointer ${
+                    searchResultsQuery.trim().toLowerCase() === tag.toLowerCase()
+                      ? 'bg-ink text-white border-ink'
+                      : 'bg-surface border-hairline text-ink-muted hover:text-ink hover:border-ink/30'
+                  }`}
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+
+            {searchResultsGamesList.length === 0 ? (
+              <div className="py-16 text-center border-y border-hairline space-y-3">
+                <p className="font-display text-lg font-semibold text-ink">
+                  Không tìm thấy trò chơi khớp "{searchResultsQuery}"
+                </p>
+                <p className="text-sm text-ink-muted">
+                  Thử gõ không dấu (vd: lua va nuoc, khoi vuong, vit) hoặc nhấn một tag gợi ý ở trên.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => openSearchResults('')}
+                  className="px-4 py-2 rounded-lg bg-ink text-white text-sm font-medium cursor-pointer"
+                >
+                  Xem toàn bộ trò chơi
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-9">
+                  {searchResultsGamesList.slice(0, visibleCount).map((game) => {
+                    const matchedTags = searchResultsQuery.trim()
+                      ? getMatchedTags(searchResultsQuery, game.tags).slice(0, 2)
+                      : [];
+                    return (
+                      <div key={game.id} className="flex flex-col">
+                        {renderGameCard(game)}
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px]">
+                          <code className="font-mono px-1.5 py-0.5 rounded bg-surface-muted text-ink-muted">
+                            {game.id}
+                          </code>
+                          {matchedTags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-2 py-0.5 rounded bg-[#fdece8] text-accent font-medium"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                {searchResultsGamesList.length > visibleCount && (
+                  <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+                    <button
+                      type="button"
+                      onClick={() => setVisibleCount((c) => c + 24)}
+                      className="px-6 py-2.5 rounded-lg bg-ink hover:bg-[#2f2d29] text-white text-sm font-semibold transition-colors cursor-pointer"
+                    >
+                      Xem thêm ({searchResultsGamesList.length - visibleCount} trò còn lại)
+                    </button>
+                  </div>
+                )}
+              </>
+            )}
+          </section>
         ) : activeAppPage === 'tournament' ? (
           <TournamentView
             muted={progress.muted}

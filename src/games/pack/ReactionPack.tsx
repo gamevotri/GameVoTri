@@ -34,6 +34,8 @@ interface LaserLine {
   pos: number; // 0..100
   v: number;
   warn: number; // >0 = blinking warning
+  gapCenter: number; // 18..82 (%) safe opening center
+  gapSize: number; // width/height of safe passage (%)
 }
 
 function makeDistinctSet(total: number, count: number): number[] {
@@ -98,6 +100,7 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
   const sparkIdRef = useRef(1);
   const safeSecRef = useRef(0);
   const spawnAccRef = useRef(0);
+  const keysDownRef = useRef<Set<string>>(new Set());
   const statusRef = useRef(status);
   const mutedRef = useRef(muted);
   const onScoreRef = useRef(onScore);
@@ -202,9 +205,10 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
     }
 
     if (num === 7) {
+      keysDownRef.current.clear();
       setLasers([
-        {id: 1, horiz: true, pos: 30, v: 0, warn: 1.0},
-        {id: 2, horiz: false, pos: 72, v: 0, warn: 1.4},
+        {id: 1, horiz: true, pos: 6, v: 0, warn: 1.5, gapCenter: 34, gapSize: 32},
+        {id: 2, horiz: false, pos: 94, v: 0, warn: 2.7, gapCenter: 66, gapSize: 32},
       ]);
     }
 
@@ -285,17 +289,25 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
     return () => window.clearInterval(t);
   }, [isSurvival, status]);
 
-  // Keyboard support for Switch Direction (11) & Tiny Passage (15) & Falling Blocks (2)
+  // Keyboard support for Switch Direction (11), Tiny Passage (15), Falling Blocks (2), and Line Dodger (7)
   useEffect(() => {
-    if (status !== 'playing') return;
-    const onKey = (e: KeyboardEvent) => {
+    if (status !== 'playing') {
+      keysDownRef.current.clear();
+      return;
+    }
+    const onKeyDown = (e: KeyboardEvent) => {
       if (num === 11 && e.code === 'Space') {
         e.preventDefault();
         dirRef.current = -dirRef.current;
         playSound('click', muted);
       } else if (num === 2) {
-        if (e.code === 'ArrowLeft') setPlayerPos((p) => ({...p, x: Math.max(6, p.x - 9)}));
-        if (e.code === 'ArrowRight') setPlayerPos((p) => ({...p, x: Math.min(94, p.x + 9)}));
+        if (e.code === 'ArrowLeft' || e.code === 'KeyA') setPlayerPos((p) => ({...p, x: Math.max(6, p.x - 9)}));
+        if (e.code === 'ArrowRight' || e.code === 'KeyD') setPlayerPos((p) => ({...p, x: Math.min(94, p.x + 9)}));
+      } else if (num === 7) {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'KeyA', 'KeyD', 'KeyW', 'KeyS'].includes(e.code)) {
+          e.preventDefault();
+          keysDownRef.current.add(e.code);
+        }
       } else if (num === 15) {
         if (e.code === 'ArrowUp' || e.code === 'Space') {
           e.preventDefault();
@@ -304,8 +316,21 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
         if (e.code === 'ArrowDown') setPlayerPos((p) => ({...p, y: Math.min(92, p.y + 10)}));
       }
     };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    const onKeyUp = (e: KeyboardEvent) => {
+      keysDownRef.current.delete(e.code);
+    };
+    const onBlur = () => {
+      keysDownRef.current.clear();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      keysDownRef.current.clear();
+    };
   }, [muted, num, status]);
 
   // Unified real-time rAF loop (uses refs so it never restarts every frame!)
@@ -415,33 +440,59 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
           return next;
         });
       } else if (num === 7) {
+        const held = keysDownRef.current;
+        if (held.size > 0) {
+          let dx = 0;
+          let dy = 0;
+          if (held.has('ArrowLeft') || held.has('KeyA')) dx -= 1;
+          if (held.has('ArrowRight') || held.has('KeyD')) dx += 1;
+          if (held.has('ArrowUp') || held.has('KeyW')) dy -= 1;
+          if (held.has('ArrowDown') || held.has('KeyS')) dy += 1;
+          if (dx !== 0 || dy !== 0) {
+            const moveSpeed = 58 * dtSec;
+            const nextPos = {
+              x: Math.max(6, Math.min(94, playerRef.current.x + dx * moveSpeed)),
+              y: Math.max(8, Math.min(92, playerRef.current.y + dy * moveSpeed)),
+            };
+            playerRef.current = nextPos;
+            setPlayerPos(nextPos);
+          }
+        }
+
         setLasers((prev) => {
           let hit = false;
           const next = prev.map((l) => {
             if (l.warn > 0) {
               const nw = l.warn - dtSec;
               if (nw <= 0) {
-                return {...l, warn: 0, v: (l.pos > 50 ? -1 : 1) * (1.2 + Math.min(scoreRef.current * 0.04, 1.5))};
+                const baseSpeed = 0.44 + Math.min(scoreRef.current * 0.025, 0.72);
+                return {...l, warn: 0, v: (l.pos > 50 ? -1 : 1) * baseSpeed};
               }
               return {...l, warn: nw};
             }
             const np = l.pos + l.v * dt;
-            const pCoord = l.horiz ? playerRef.current.y : playerRef.current.x;
-            if (Math.abs(np - pCoord) < 4.5) hit = true;
-            if (np < -8 || np > 108) {
+            const pAxis = l.horiz ? playerRef.current.y : playerRef.current.x;
+            const pCross = l.horiz ? playerRef.current.x : playerRef.current.y;
+            const gapHalf = l.gapSize / 2;
+            const insideSafeGap = pCross >= l.gapCenter - gapHalf + 1.5 && pCross <= l.gapCenter + gapHalf - 1.5;
+            if (!insideSafeGap && Math.abs(np - pAxis) < 3.6) hit = true;
+            if (np < -6 || np > 106) {
               addPointRef.current(1);
               const horiz = Math.random() < 0.5;
+              const gapSize = Math.max(22, 32 - Math.min(scoreRef.current * 0.35, 9));
               return {
                 id: sparkIdRef.current++,
                 horiz,
-                pos: Math.random() < 0.5 ? 10 : 90,
+                pos: Math.random() < 0.5 ? 6 : 94,
                 v: 0,
-                warn: Math.max(0.55, 0.95 - scoreRef.current * 0.015),
+                warn: Math.max(0.85, 1.25 - scoreRef.current * 0.012),
+                gapCenter: 20 + Math.random() * 60,
+                gapSize,
               };
             }
             return {...l, pos: np};
           });
-          if (hit) endGameRef.current('Chạm phải tia laser di chuyển!');
+          if (hit) endGameRef.current('Chạm phải tia laser! Hãy chui qua khoảng hở xanh.');
           return next;
         });
       } else if (num === 4 || num === 10 || num === 12 || num === 14) {
@@ -849,25 +900,53 @@ export function ReactionPack({num, muted, onScore, onPlayStart}: PackProps) {
             });
           }}
         >
-          {lasers.map((l) => (
-            <div
-              key={l.id}
-              style={
-                l.horiz
-                  ? {top: `${l.pos}%`, left: 0, right: 0, height: l.warn > 0 ? '3px' : '10px'}
-                  : {left: `${l.pos}%`, top: 0, bottom: 0, width: l.warn > 0 ? '3px' : '10px'}
-              }
-              className={`absolute ${l.horiz ? '-translate-y-1/2' : '-translate-x-1/2'} ${
-                l.warn > 0 ? 'bg-amber/70 border border-dashed border-accent' : 'bg-accent'
-              }`}
-            />
-          ))}
+          {lasers.map((l) => {
+            const gapStart = Math.max(0, l.gapCenter - l.gapSize / 2);
+            const gapEnd = Math.min(100, l.gapCenter + l.gapSize / 2);
+            const isWarn = l.warn > 0;
+            const thickness = isWarn ? '4px' : '11px';
+            const beamClass = isWarn
+              ? 'bg-amber-warm/80 border border-dashed border-accent'
+              : 'bg-accent shadow-[0_0_10px_rgba(224,70,38,0.65)]';
+
+            return l.horiz ? (
+              <div key={l.id} style={{top: `${l.pos}%`, left: 0, right: 0}} className="absolute -translate-y-1/2 pointer-events-none">
+                <div
+                  style={{left: 0, width: `${gapStart}%`, height: thickness}}
+                  className={`absolute top-1/2 -translate-y-1/2 rounded-r-full ${beamClass}`}
+                />
+                <div
+                  style={{left: `${gapStart}%`, width: `${gapEnd - gapStart}%`, height: '14px'}}
+                  className="absolute top-1/2 -translate-y-1/2 border-y border-dashed border-sage/60 bg-sage/12"
+                />
+                <div
+                  style={{left: `${gapEnd}%`, right: 0, height: thickness}}
+                  className={`absolute top-1/2 -translate-y-1/2 rounded-l-full ${beamClass}`}
+                />
+              </div>
+            ) : (
+              <div key={l.id} style={{left: `${l.pos}%`, top: 0, bottom: 0}} className="absolute -translate-x-1/2 pointer-events-none">
+                <div
+                  style={{top: 0, height: `${gapStart}%`, width: thickness}}
+                  className={`absolute left-1/2 -translate-x-1/2 rounded-b-full ${beamClass}`}
+                />
+                <div
+                  style={{top: `${gapStart}%`, height: `${gapEnd - gapStart}%`, width: '14px'}}
+                  className="absolute left-1/2 -translate-x-1/2 border-x border-dashed border-sage/60 bg-sage/12"
+                />
+                <div
+                  style={{top: `${gapEnd}%`, bottom: 0, width: thickness}}
+                  className={`absolute left-1/2 -translate-x-1/2 rounded-t-full ${beamClass}`}
+                />
+              </div>
+            );
+          })}
           <div
             style={{left: `${playerPos.x}%`, top: `${playerPos.y}%`}}
-            className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink border-2 border-cream pointer-events-none"
+            className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink border-2 border-paper shadow-sm pointer-events-none"
           />
           <span className="absolute bottom-2 inset-x-0 text-center text-[11px] text-ink-muted pointer-events-none">
-            Né các tia laser (vạch nét đứt báo trước hướng quét)
+            Di chuột, chạm kéo hoặc WASD/mũi tên — chui qua khoảng hở xanh để né laser
           </span>
         </div>
       );

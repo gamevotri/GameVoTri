@@ -16,6 +16,7 @@ import {
 import {
   RACE_3D_SPEED_UNITS_PER_SEC,
   RACE_EVENT_INTERVAL_SEC,
+  RACE_MAX_DURATION_SEC,
   clampDurationSeconds,
   computePackCohesionFactor,
   computePackMedianProgress,
@@ -337,7 +338,7 @@ export function Classroom3DRaceStage({
       while (padsRoot.children.length > 0) padsRoot.remove(padsRoot.children[0]);
       boostPads.length = 0;
       if (!isTrack) return;
-      const padCount = computeRaceBoostCount(durationRef.current);
+      const padCount = Math.min(180, computeRaceBoostCount(durationRef.current));
       const specs = createBoostPads(laneCount, padCount);
       specs.forEach((sp) => {
         const g = new THREE.Group();
@@ -767,7 +768,7 @@ export function Classroom3DRaceStage({
       const dt = Math.min(clock.getDelta(), 0.05);
       const width = container.clientWidth;
       const height = container.clientHeight;
-      const targetDur = clampDurationSeconds(durationRef.current, 5, 180);
+      const targetDur = clampDurationSeconds(durationRef.current, 5, RACE_MAX_DURATION_SEC);
 
       if (waterTex) waterTex.offset.x += dt * (phase === 'running' ? 0.22 : 0.06);
 

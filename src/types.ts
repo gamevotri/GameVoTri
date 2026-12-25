@@ -37,6 +37,7 @@ export interface GameMeta {
   classroomGroup?: ClassroomGroupId;
   supports2P?: boolean;
   supports4P?: boolean;
+  tags?: string[];
 }
 
 export interface MiniGameProps {

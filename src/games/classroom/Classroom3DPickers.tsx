@@ -677,7 +677,46 @@ export function Fishing3DStage({
     cloudB.position.set(4.1, 4.6, -10.5);
     scene.add(cloudA, cloudB);
 
-    // Fishing line + red/white bobber
+    // 3D Fishing Rod (cork grip, reel, tapered blank, and tracked tip)
+    const rodGroup = new THREE.Group();
+    rodGroup.position.set(1.25, 3.35, 5.1);
+    const baseRodRotX = -0.22;
+    const baseRodRotY = 0.22;
+    rodGroup.rotation.set(baseRodRotX, baseRodRotY, 0);
+
+    const rodHandle = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.065, 0.075, 0.72, 12),
+      new THREE.MeshStandardMaterial({color: 0xc2935b, roughness: 0.75}),
+    );
+    rodHandle.rotation.x = Math.PI / 2;
+    rodHandle.position.set(0, 0, -0.2);
+
+    const rodReel = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 0.12, 14),
+      new THREE.MeshStandardMaterial({color: 0xd99b26, metalness: 0.55, roughness: 0.3}),
+    );
+    rodReel.rotation.z = Math.PI / 2;
+    rodReel.position.set(0.06, -0.07, -0.45);
+
+    const rodShaft = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.018, 0.055, 2.75, 10),
+      new THREE.MeshStandardMaterial({color: 0x1e293b, roughness: 0.35, metalness: 0.25}),
+    );
+    rodShaft.rotation.x = Math.PI / 2;
+    rodShaft.position.set(0, 0.04, -1.75);
+
+    const rodTipRing = new THREE.Mesh(
+      new THREE.TorusGeometry(0.042, 0.012, 8, 16),
+      new THREE.MeshStandardMaterial({color: 0xfef3c7, emissive: 0xd99b26, emissiveIntensity: 0.25}),
+    );
+    rodTipRing.position.set(0, 0.04, -3.12);
+
+    const rodTipNode = new THREE.Object3D();
+    rodTipNode.position.set(0, 0.04, -3.14);
+    rodGroup.add(rodHandle, rodReel, rodShaft, rodTipRing, rodTipNode);
+    scene.add(rodGroup);
+
+    // Fishing line (8-segment dynamic buffer for realistic sag + tug vibration)
     const bobber = new THREE.Mesh(
       new THREE.SphereGeometry(0.18, 14, 12),
       new THREE.MeshStandardMaterial({color: 0xe04626, roughness: 0.25}),
@@ -685,13 +724,84 @@ export function Fishing3DStage({
     bobber.position.set(0, 0.08, 0);
     scene.add(bobber);
 
-    const lineGeo = new THREE.BufferGeometry().setFromPoints([
-      new THREE.Vector3(0, 4.8, 3.6),
-      new THREE.Vector3(0, 0.08, 0),
-    ]);
+    const LINE_SEGMENTS = 8;
+    const linePoints = Array.from({length: LINE_SEGMENTS + 1}, () => new THREE.Vector3());
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(linePoints);
     const lineMat = new THREE.LineBasicMaterial({color: 0x1a1917});
     const fishingLine = new THREE.Line(lineGeo, lineMat);
     scene.add(fishingLine);
+
+    // Water splash droplets + expanding ripple rings ("nước bắn")
+    interface SplashDrop {
+      mesh: THREE.Mesh;
+      active: boolean;
+      vx: number;
+      vy: number;
+      vz: number;
+      life: number;
+      maxLife: number;
+    }
+    const splashDrops: SplashDrop[] = [];
+    const dropGeo = new THREE.SphereGeometry(0.075, 8, 8);
+    for (let i = 0; i < 28; i++) {
+      const m = new THREE.Mesh(
+        dropGeo,
+        new THREE.MeshBasicMaterial({color: i % 3 === 0 ? 0xe0f7ff : 0xffffff, transparent: true, opacity: 0.9}),
+      );
+      m.visible = false;
+      scene.add(m);
+      splashDrops.push({mesh: m, active: false, vx: 0, vy: 0, vz: 0, life: 0, maxLife: 0.55});
+    }
+
+    interface RippleRing {
+      mesh: THREE.Mesh;
+      mat: THREE.MeshBasicMaterial;
+      active: boolean;
+      life: number;
+      maxLife: number;
+    }
+    const ripples: RippleRing[] = [];
+    for (let i = 0; i < 6; i++) {
+      const mat = new THREE.MeshBasicMaterial({color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.85});
+      const m = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.28, 28), mat);
+      m.rotation.x = -Math.PI / 2;
+      m.visible = false;
+      scene.add(m);
+      ripples.push({mesh: m, mat, active: false, life: 0, maxLife: 0.8});
+    }
+
+    const spawnSplash = (wx: number, wz: number, power = 1) => {
+      let spawned = 0;
+      const targetCount = Math.round(12 * power);
+      for (const d of splashDrops) {
+        if (!d.active && spawned < targetCount) {
+          d.active = true;
+          d.life = 0;
+          d.maxLife = 0.42 + Math.random() * 0.28;
+          const ang = Math.random() * Math.PI * 2;
+          const spd = (1.1 + Math.random() * 2.1) * power;
+          d.vx = Math.cos(ang) * spd;
+          d.vz = Math.sin(ang) * spd;
+          d.vy = (2.6 + Math.random() * 2.5) * Math.min(1.4, power);
+          d.mesh.position.set(wx, 0.08, wz);
+          d.mesh.scale.setScalar(0.8 + Math.random() * 0.7);
+          d.mesh.visible = true;
+          spawned++;
+        }
+      }
+      for (const r of ripples) {
+        if (!r.active) {
+          r.active = true;
+          r.life = 0;
+          r.maxLife = 0.75;
+          r.mesh.position.set(wx, 0.04, wz);
+          r.mesh.scale.setScalar(0.75);
+          r.mat.opacity = 0.9;
+          r.mesh.visible = true;
+          break;
+        }
+      }
+    };
 
     // Animated underwater target reticle ring
     const targetRing = new THREE.Mesh(
@@ -768,6 +878,9 @@ export function Fishing3DStage({
     let aimElapsed = 0;
     let aimDur = 1.4;
     let reelElapsed = 0;
+    let bitePulseStage = 0;
+    let breachSplashDone = false;
+    const _rodTipWorld = new THREE.Vector3();
 
     triggerCastRef.current = () => {
       if (phase !== 'idle' || fishes.length === 0) return;
@@ -778,6 +891,8 @@ export function Fishing3DStage({
       aimDur = Math.max(0.65, safeDur * 0.65);
       aimElapsed = 0;
       reelElapsed = 0;
+      bitePulseStage = 0;
+      breachSplashDone = false;
       phase = 'aiming';
       targetRing.visible = true;
       playSound('whoosh', mutedRef.current);
@@ -814,6 +929,31 @@ export function Fishing3DStage({
         }
       }
 
+      // Animate water splash droplets & surface ripple rings
+      for (const d of splashDrops) {
+        if (!d.active) continue;
+        d.life += dt;
+        d.vy -= 9.8 * dt;
+        d.mesh.position.x += d.vx * dt;
+        d.mesh.position.y += d.vy * dt;
+        d.mesh.position.z += d.vz * dt;
+        if (d.life >= d.maxLife || d.mesh.position.y < -0.05) {
+          d.active = false;
+          d.mesh.visible = false;
+        }
+      }
+      for (const r of ripples) {
+        if (!r.active) continue;
+        r.life += dt;
+        const rp = r.life / r.maxLife;
+        r.mesh.scale.setScalar(0.75 + rp * 3.8);
+        r.mat.opacity = Math.max(0, (1 - rp) * 0.85);
+        if (r.life >= r.maxLife) {
+          r.active = false;
+          r.mesh.visible = false;
+        }
+      }
+
       for (const f of fishes) {
         if (phase === 'reeling' && f === targetFish) continue;
         f.phase += dt * 5;
@@ -828,39 +968,94 @@ export function Fishing3DStage({
         f.group.rotation.y = Math.atan2(f.vx, f.vz);
       }
 
+      let tugTension = 0;
+
       if (phase === 'aiming' && targetFish) {
         aimElapsed += dt;
-        bobber.position.x = THREE.MathUtils.damp(bobber.position.x, targetFish.x, 7, dt);
-        bobber.position.z = THREE.MathUtils.damp(bobber.position.z, targetFish.z, 7, dt);
+        const aimP = aimElapsed / aimDur;
+        const biting = aimP > 0.48;
+        const jerkX = biting ? Math.sin(t * 28) * 0.16 : 0;
+        const jerkZ = biting ? Math.cos(t * 23) * 0.12 : 0;
+
+        bobber.position.x = THREE.MathUtils.damp(bobber.position.x, targetFish.x + jerkX, 9, dt);
+        bobber.position.z = THREE.MathUtils.damp(bobber.position.z, targetFish.z + jerkZ, 9, dt);
+        bobber.position.y = biting ? -0.14 + Math.abs(Math.sin(t * 22)) * 0.14 : 0.06 + Math.sin(t * 4) * 0.04;
+
+        if (aimP > 0.5 && bitePulseStage === 0) {
+          bitePulseStage = 1;
+          spawnSplash(bobber.position.x, bobber.position.z, 0.75);
+          playSound('pop', mutedRef.current);
+        } else if (aimP > 0.78 && bitePulseStage === 1) {
+          bitePulseStage = 2;
+          spawnSplash(bobber.position.x, bobber.position.z, 0.9);
+        }
+        tugTension = biting ? 0.65 : 0.12;
+
         targetRing.position.set(bobber.position.x, 0.06, bobber.position.z);
         const pulse = 1 + Math.sin(t * 14) * 0.16;
         targetRing.scale.setScalar(pulse);
         if (aimElapsed >= aimDur) {
           phase = 'reeling';
           targetRing.visible = false;
+          spawnSplash(bobber.position.x, bobber.position.z, 1.35);
           playSound('pop', mutedRef.current);
         }
       } else if (phase === 'reeling' && targetFish) {
         reelElapsed += dt;
-        const p = Math.min(1, reelElapsed / 0.75);
-        bobber.position.y = THREE.MathUtils.lerp(0.08, 2.35, p);
-        targetFish.group.position.set(bobber.position.x, bobber.position.y - 0.35, bobber.position.z);
-        targetFish.group.rotation.x = -0.6;
+        const p = Math.min(1, reelElapsed / 0.85);
+        tugTension = 1 - p * 0.25;
+        const swayX = Math.sin(t * 24) * 0.2 * (1 - p * 0.6);
+        bobber.position.y = THREE.MathUtils.lerp(-0.08, 2.35, p);
+        bobber.position.x = THREE.MathUtils.damp(bobber.position.x, bobber.position.x * 0.92 + swayX, 10, dt);
+
+        if (!breachSplashDone && bobber.position.y > 0.28) {
+          breachSplashDone = true;
+          spawnSplash(bobber.position.x, bobber.position.z, 1.45);
+        }
+
+        targetFish.group.position.set(
+          bobber.position.x + Math.sin(t * 30) * 0.08,
+          bobber.position.y - 0.36,
+          bobber.position.z,
+        );
+        targetFish.group.rotation.x = -0.68 + Math.sin(t * 24) * 0.18;
+        targetFish.group.rotation.z = Math.sin(t * 28) * 0.42;
         if (p >= 1) {
           const pickedName = targetFish.name;
-          targetFish.group.rotation.x = 0;
+          targetFish.group.rotation.set(0, 0, 0);
           targetFish = null;
           bobber.position.set(0, 0.08, 0);
           phase = 'idle';
           onCatchRef.current(pickedName);
         }
       } else {
+        bobber.position.x = THREE.MathUtils.damp(bobber.position.x, 0, 6, dt);
+        bobber.position.z = THREE.MathUtils.damp(bobber.position.z, 0, 6, dt);
         bobber.position.y = 0.06 + Math.sin(t * 3.5) * 0.04;
       }
 
-      // Update fishing line vertex
+      // Bend and shake fishing rod under tension ("cá giật dây")
+      const targetRodX = baseRodRotX - tugTension * 0.36 + (tugTension > 0.3 ? Math.sin(t * 30) * 0.075 * tugTension : Math.sin(t * 1.6) * 0.015);
+      const targetRodZ = tugTension > 0.3 ? Math.sin(t * 22) * 0.065 * tugTension : 0;
+      const targetRodY = baseRodRotY - bobber.position.x * 0.06;
+      rodGroup.rotation.x = THREE.MathUtils.damp(rodGroup.rotation.x, targetRodX, 14, dt);
+      rodGroup.rotation.z = THREE.MathUtils.damp(rodGroup.rotation.z, targetRodZ, 14, dt);
+      rodGroup.rotation.y = THREE.MathUtils.damp(rodGroup.rotation.y, targetRodY, 10, dt);
+
+      // Update dynamic 8-segment fishing line (sag when idle, vibrating taut string on tug)
+      rodGroup.updateMatrixWorld();
+      rodTipNode.getWorldPosition(_rodTipWorld);
       const posAttr = fishingLine.geometry.getAttribute('position') as THREE.BufferAttribute;
-      posAttr.setXYZ(1, bobber.position.x, bobber.position.y, bobber.position.z);
+      for (let i = 0; i <= LINE_SEGMENTS; i++) {
+        const frac = i / LINE_SEGMENTS;
+        const lx = THREE.MathUtils.lerp(_rodTipWorld.x, bobber.position.x, frac);
+        const ly = THREE.MathUtils.lerp(_rodTipWorld.y, bobber.position.y, frac);
+        const lz = THREE.MathUtils.lerp(_rodTipWorld.z, bobber.position.z, frac);
+        const bow = Math.sin(frac * Math.PI);
+        const sag = (1 - tugTension) * 0.22 * bow;
+        const vib = tugTension > 0.3 ? Math.sin(t * 48 + frac * 6) * 0.045 * bow * tugTension : 0;
+        posAttr.setXYZ(i, lx + vib, ly - sag, lz);
+      }
       posAttr.needsUpdate = true;
 
       renderer.render(scene, camera);

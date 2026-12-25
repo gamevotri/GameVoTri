@@ -11,6 +11,8 @@ import {renderCustomExternalCover} from './illustrations/CustomExternalCovers';
 import {renderClassroomCover} from './illustrations/ClassroomCovers';
 import {renderMultiplayer3DCover} from './illustrations/Multiplayer3DCovers';
 import {renderParty4PCover} from './illustrations/Party4PCovers';
+import {renderVn99Cover} from './illustrations/Vn99Covers';
+import {VN99_MAP} from '../data/vn99Games';
 import {HeroArcadeIllustration, renderStandaloneCover} from './illustrations/StandaloneCovers';
 
 export {HeroArcadeIllustration};
@@ -19,6 +21,15 @@ export const GameCoverIllustration: FC<{gameId: string; className?: string}> = (
   gameId,
   className = '',
 }) => {
+  const vn99 = VN99_MAP.get(gameId);
+  if (vn99) {
+    return (
+      <svg viewBox="0 0 360 250" fill="none" className={className} aria-hidden="true">
+        {renderVn99Cover(vn99)}
+      </svg>
+    );
+  }
+
   const mini100 = MINI_100_MAP.get(gameId);
   if (mini100) {
     return (
