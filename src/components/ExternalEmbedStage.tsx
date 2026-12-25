@@ -233,7 +233,7 @@ export function ExternalEmbedStage({
             ? `flex-1 h-full min-h-0 border-0 rounded-none ${
                 effectiveSettings.scalePct > 100 ? 'overflow-auto' : 'overflow-hidden'
               }`
-            : 'h-[62vh] min-h-[420px] rounded-xl overflow-auto border border-hairline'
+            : 'h-[74vh] min-h-[500px] rounded-xl overflow-auto border border-hairline'
         }`}
       >
         <div

@@ -1,11 +1,12 @@
 import {useEffect, useState} from 'react';
 import {ArrowLeft, Check, Copy} from 'lucide-react';
 import {getSitePageDefinition, type CatalogSummaryStats} from '../data/sitePages';
-import {SITE_ROUTES, type SitePageId} from '../utils/siteRoutes';
+import {buildAppUrl, SITE_ROUTES, type SitePageId} from '../utils/siteRoutes';
 
 interface SiteInfoPageProps {
   pageId: SitePageId;
   stats: CatalogSummaryStats;
+  baseUrl?: string;
   onNavigatePage: (pageId: SitePageId) => void;
   onBackHome: () => void;
 }
@@ -13,6 +14,7 @@ interface SiteInfoPageProps {
 export function SiteInfoPage({
   pageId,
   stats,
+  baseUrl = '/',
   onNavigatePage,
   onBackHome,
 }: SiteInfoPageProps) {
@@ -49,7 +51,7 @@ export function SiteInfoPage({
 
         <nav aria-label="Đường dẫn trang" className="flex items-center gap-2 text-xs text-ink-muted">
           <a
-            href="/"
+            href={buildAppUrl('/', baseUrl)}
             onClick={(e) => {
               e.preventDefault();
               onBackHome();
@@ -70,7 +72,7 @@ export function SiteInfoPage({
           return (
             <a
               key={route.id}
-              href={route.path}
+              href={buildAppUrl(route.path, baseUrl)}
               onClick={(e) => {
                 e.preventDefault();
                 onNavigatePage(route.id);
@@ -212,7 +214,7 @@ export function SiteInfoPage({
                 return (
                   <a
                     key={route.id}
-                    href={route.path}
+                    href={buildAppUrl(route.path, baseUrl)}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigatePage(route.id);

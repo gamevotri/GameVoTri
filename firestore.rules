@@ -1,0 +1,83 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidCounterInt(n) {
+      return n is int && n >= 0 && n <= 1000000000;
+    }
+
+    function isValidGameStat(data, gameId) {
+      return data.keys().hasAll(['gameId', 'plays', 'likes', 'score', 'updatedAt'])
+        && data.keys().hasOnly(['gameId', 'plays', 'likes', 'score', 'updatedAt'])
+        && data.gameId is string
+        && data.gameId == gameId
+        && isValidId(data.gameId)
+        && isValidCounterInt(data.plays)
+        && isValidCounterInt(data.likes)
+        && data.score is int
+        && data.score == data.plays + data.likes * 3
+        && data.updatedAt == request.time;
+    }
+
+    function isFirstPlayCreate() {
+      return incoming().plays == 1 && incoming().likes == 0;
+    }
+
+    function isFirstLikeCreate() {
+      return incoming().plays == 0 && incoming().likes == 1;
+    }
+
+    function isPlayAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['plays', 'score', 'updatedAt'])
+        && incoming().plays == existing().plays + 1
+        && incoming().likes == existing().likes;
+    }
+
+    function isLikeAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['likes', 'score', 'updatedAt'])
+        && incoming().likes == existing().likes + 1
+        && incoming().plays == existing().plays;
+    }
+
+    function isUnlikeAction() {
+      return incoming().diff(existing()).affectedKeys().hasOnly(['likes', 'score', 'updatedAt'])
+        && existing().likes > 0
+        && incoming().likes == existing().likes - 1
+        && incoming().plays == existing().plays;
+    }
+
+    // Public non-PII game statistics for play counts, likes, and the Featured leaderboard
+    match /gameStats/{gameId} {
+      allow get: if isValidId(gameId);
+      allow list: if request.query.limit != null && request.query.limit <= 100;
+
+      allow create: if isValidId(gameId)
+        && isValidGameStat(incoming(), gameId)
+        && (isFirstPlayCreate() || isFirstLikeCreate());
+
+      allow update: if isValidId(gameId)
+        && isValidGameStat(incoming(), gameId)
+        && incoming().gameId == existing().gameId
+        && (isPlayAction() || isLikeAction() || isUnlikeAction());
+
+      allow delete: if false;
+    }
+  }
+}

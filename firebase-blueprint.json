@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "GameStat": {
+      "title": "GameStat",
+      "description": "Public aggregate play count, like count, and ranking score for a single game in the catalog.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique identifier matching a catalog game ID and the document ID."
+        },
+        "plays": {
+          "type": "integer",
+          "description": "Total number of recorded game plays (>= 0)."
+        },
+        "likes": {
+          "type": "integer",
+          "description": "Total number of user likes (>= 0)."
+        },
+        "score": {
+          "type": "integer",
+          "description": "Computed ranking score equal to plays + likes * 3."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last play or like update."
+        }
+      },
+      "required": ["gameId", "plays", "likes", "score", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/gameStats/{gameId}": {
+      "schema": { "$ref": "#/entities/GameStat" },
+      "description": "Aggregate public play and like counters used to rank games in the Nổi bật leaderboard."
+    }
+  }
+}

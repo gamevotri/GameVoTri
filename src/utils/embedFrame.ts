@@ -7,7 +7,7 @@ export interface EmbedFrameSettings {
 }
 
 export const DEFAULT_EMBED_FRAME_SETTINGS: EmbedFrameSettings = {
-  preset: 'auto',
+  preset: 'full',
   scalePct: 100,
   centered: true,
 };

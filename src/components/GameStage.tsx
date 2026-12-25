@@ -1,8 +1,11 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowLeft, ExternalLink, Heart, Maximize2, Minimize2, Shuffle, Volume2, VolumeX} from 'lucide-react';
+import {ArrowLeft, Check, ExternalLink, Heart, Maximize2, Minimize2, Share2, Shuffle, ThumbsUp, Volume2, VolumeX} from 'lucide-react';
+import {formatCompactCount} from '../utils/gameRanking';
+import {buildAppUrl, SITE_CANONICAL_URL} from '../utils/siteRoutes';
 import {AutoZoomFullscreenFrame} from './AutoZoomFullscreenFrame';
 import {ClassroomStudio} from './ClassroomStudio';
 import {ExternalEmbedStage} from './ExternalEmbedStage';
+import {GameCoverMedia} from './GameIllustrations';
 import {formatScore} from '../data/games';
 import {MINI_100_MAP} from '../data/mini100';
 import {MINI_200_MAP} from '../data/mini200';
@@ -96,11 +99,17 @@ import type {GameMeta} from '../types';
 
 interface GameStageProps {
   game: GameMeta;
+  baseUrl?: string;
+  relatedGames?: GameMeta[];
   highScore: number | undefined;
   isFavorite: boolean;
+  isLiked: boolean;
+  likeCount: number;
+  playCount: number;
   muted: boolean;
   onClose: () => void;
   onToggleFavorite: (id: string) => void;
+  onToggleLike: (id: string) => void;
   onToggleMute: () => void;
   onScore: (gameId: string, score: number, direction?: 'higher' | 'lower') => void;
   onPlayStart: (gameId: string) => void;
@@ -110,11 +119,17 @@ interface GameStageProps {
 
 export function GameStage({
   game,
+  baseUrl = '/',
+  relatedGames = [],
   highScore,
   isFavorite,
+  isLiked,
+  likeCount,
+  playCount,
   muted,
   onClose,
   onToggleFavorite,
+  onToggleLike,
   onToggleMute,
   onScore,
   onPlayStart,
@@ -124,13 +139,26 @@ export function GameStage({
   const [view3D, setView3D] = useState(true);
   const [is2P, setIs2P] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
 
   const twoPlayerMode = TWO_PLAYER_MAP[game.id];
+  const canonicalGameUrl = `${SITE_CANONICAL_URL.replace(/\/+$/, '')}/${game.id}`;
+
+  const handleCopyShareLink = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(canonicalGameUrl);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      setCopiedLink(false);
+    }
+  }, [canonicalGameUrl]);
 
   useEffect(() => {
     setView3D(game.id !== 'vong-quay');
     setIs2P(false);
+    setCopiedLink(false);
   }, [game.id]);
 
   useEffect(() => {
@@ -161,19 +189,16 @@ export function GameStage({
   }, [isFullscreen]);
 
   useEffect(() => {
+    if (!isFullscreen) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (isFullscreen) {
-          if (document.fullscreenElement) {
-            document.exitFullscreen?.().catch(() => {});
-          }
-          setIsFullscreen(false);
-        } else {
-          onClose();
+        if (document.fullscreenElement) {
+          document.exitFullscreen?.().catch(() => {});
         }
+        setIsFullscreen(false);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -181,7 +206,7 @@ export function GameStage({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose, isFullscreen]);
+  }, [isFullscreen]);
 
   const onScoreRef = useRef(onScore);
   const onPlayStartRef = useRef(onPlayStart);
@@ -654,17 +679,47 @@ export function GameStage({
   }
 
   return (
-    <div
-      className={`fixed inset-0 z-50 bg-ink/55 flex items-start sm:items-center justify-center overflow-hidden ${
-        isFullscreen ? 'p-0' : 'p-0 sm:p-6'
-      }`}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Đang mở ${game.title}`}
-      onClick={(e) => {
-        if (!isFullscreen && e.target === e.currentTarget) onClose();
-      }}
+    <section
+      aria-label={`Trang trò chơi ${game.title}`}
+      className={
+        isFullscreen
+          ? 'fixed inset-0 z-50 w-screen h-screen bg-[#181715]'
+          : 'max-w-7xl mx-auto px-4 sm:px-8 pt-6 sm:pt-8 pb-20'
+      }
     >
+      {/* Breadcrumb bar on dedicated page */}
+      {!isFullscreen && (
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 mb-6 border-b border-hairline">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-accent transition-colors cursor-pointer whitespace-nowrap"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Quay lại danh sách</span>
+          </button>
+
+          <nav aria-label="Đường dẫn trò chơi" className="flex items-center gap-2 text-xs text-ink-muted min-w-0">
+            <a
+              href={buildAppUrl('/', baseUrl)}
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0) {
+                  e.preventDefault();
+                  onClose();
+                }
+              }}
+              className="hover:text-ink hover:underline underline-offset-4 shrink-0"
+            >
+              Trang chủ
+            </a>
+            <span aria-hidden="true">/</span>
+            <span className="truncate">{game.categoryLabel}</span>
+            <span aria-hidden="true">/</span>
+            <span className="text-ink font-medium truncate">{game.title}</span>
+          </nav>
+        </div>
+      )}
+
       <div
         ref={stageRef}
         className={`w-full flex flex-col overflow-hidden relative ${
@@ -672,9 +727,7 @@ export function GameStage({
             ? `h-screen min-h-screen max-w-none rounded-none border-0 ${
                 game.externalUrl ? 'bg-[#181715]' : 'bg-paper'
               }`
-            : `bg-paper h-[100dvh] sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:rounded-2xl sm:border sm:border-hairline animate-pop-in ${
-                isWideStage ? 'sm:max-w-5xl' : 'sm:max-w-3xl'
-              }`
+            : 'bg-paper rounded-2xl border border-hairline'
         }`}
       >
         {isFullscreen && (
@@ -690,31 +743,46 @@ export function GameStage({
           </button>
         )}
 
-        {/* Stage Header */}
+        {/* Dedicated Page Game Header */}
         {!isFullscreen && (
-          <div className="shrink-0 flex items-center justify-between gap-4 px-5 py-4 border-b border-hairline bg-surface">
-            <div className="flex items-center gap-3 min-w-0">
-              <button
-                type="button"
-                onClick={onClose}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <ArrowLeft className="w-4 h-4" />
-                Danh sách
-              </button>
-              <div className="min-w-0 hidden sm:block">
-                <h2 className="font-display font-bold text-lg text-ink truncate">{game.title}</h2>
+          <div className="shrink-0 flex flex-col lg:flex-row lg:items-center justify-between gap-4 px-5 py-4 border-b border-hairline bg-surface">
+            <div className="min-w-0">
+              <h1 className="font-display font-bold text-2xl sm:text-3xl text-ink tracking-tight leading-tight">
+                {game.title}
+              </h1>
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted mt-1">
+                <span>{game.categoryLabel}</span>
+                <span aria-hidden="true">·</span>
+                <span>{game.externalUrl ? `Nguồn: ${game.sourceLabel}` : game.duration}</span>
+                {playCount > 0 && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums font-medium text-ink">
+                      {formatCompactCount(playCount)} lượt chơi
+                    </span>
+                  </>
+                )}
+                {!game.externalUrl && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span className="tabular-nums">
+                      {highScore !== undefined && highScore > 0
+                        ? `Kỷ lục: ${formatScore(highScore, game.scoreUnit)}`
+                        : 'Chưa có kỷ lục'}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
               {game.externalUrl && (
                 <a
                   href={game.externalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => onPlayStart(game.id)}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition-colors whitespace-nowrap"
                 >
                   Mở tab mới
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -722,20 +790,46 @@ export function GameStage({
               )}
               <button
                 type="button"
+                onClick={() => onToggleLike(game.id)}
+                aria-pressed={isLiked}
+                aria-label={isLiked ? 'Bỏ like trò chơi' : 'Like trò chơi'}
+                title={isLiked ? 'Bỏ like' : 'Like để đưa lên bảng xếp hạng'}
+                className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  isLiked
+                    ? 'border-accent/40 bg-[#fdece8] text-accent'
+                    : 'border-hairline bg-paper text-ink-muted hover:text-ink'
+                }`}
+              >
+                <ThumbsUp className={`w-4 h-4 ${isLiked ? 'fill-current' : ''}`} />
+                <span className="tabular-nums">{formatCompactCount(likeCount)}</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => onToggleFavorite(game.id)}
                 aria-label={isFavorite ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
+                title={isFavorite ? 'Bỏ yêu thích' : 'Lưu vào Yêu thích'}
                 className={`p-2 rounded-lg border border-hairline transition-colors cursor-pointer ${
-                  isFavorite ? 'bg-[#fdece8] text-accent' : 'bg-surface text-ink-muted hover:text-ink'
+                  isFavorite ? 'bg-[#fdece8] text-accent' : 'bg-paper text-ink-muted hover:text-ink'
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
+              </button>
+              <button
+                type="button"
+                onClick={handleCopyShareLink}
+                aria-label="Sao chép đường dẫn trò chơi"
+                title={canonicalGameUrl}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-hairline text-xs font-medium bg-paper text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-[#0f766e]" /> : <Share2 className="w-3.5 h-3.5" />}
+                <span>{copiedLink ? 'Đã sao chép' : 'Chia sẻ'}</span>
               </button>
               {!game.externalUrl && (
                 <button
                   type="button"
                   onClick={onToggleMute}
                   aria-label={muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-                  className="p-2 rounded-lg border border-hairline bg-surface text-ink-muted hover:text-ink transition-colors cursor-pointer"
+                  className="p-2 rounded-lg border border-hairline bg-paper text-ink-muted hover:text-ink transition-colors cursor-pointer"
                 >
                   {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
                 </button>
@@ -745,7 +839,7 @@ export function GameStage({
                 onClick={handleToggleFullscreen}
                 aria-label="Toàn màn hình"
                 title="Toàn màn hình"
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-hairline text-xs font-medium bg-surface text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-hairline text-xs font-medium bg-paper text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Maximize2 className="w-4 h-4" />
                 <span className="hidden sm:inline">Toàn màn hình</span>
@@ -753,7 +847,7 @@ export function GameStage({
               <button
                 type="button"
                 onClick={onPickAnother}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-surface hover:bg-surface-muted text-xs font-medium text-ink transition-colors cursor-pointer whitespace-nowrap"
+                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-paper hover:bg-surface-muted text-xs font-medium text-ink transition-colors cursor-pointer whitespace-nowrap"
               >
                 <Shuffle className="w-3.5 h-3.5" />
                 Đổi trò
@@ -762,47 +856,29 @@ export function GameStage({
           </div>
         )}
 
-        {/* Title & quiet metadata bar */}
-        {!isFullscreen && (
-          <div className="shrink-0 px-5 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
-              <span className="sm:hidden font-display font-bold text-base text-ink mr-1">{game.title}</span>
-              <span>{game.categoryLabel}</span>
-              <span aria-hidden="true">·</span>
-              <span>{game.externalUrl ? `Nguồn: ${game.sourceLabel}` : game.duration}</span>
-              {!game.externalUrl && (
-                <>
-                  <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">
-                    {highScore !== undefined && highScore > 0
-                      ? `Kỷ lục: ${formatScore(highScore, game.scoreUnit)}`
-                      : 'Chưa có kỷ lục'}
-                  </span>
-                </>
-              )}
+        {/* 1P / 2P mode switcher when supported */}
+        {!isFullscreen && twoPlayerMode && (
+          <div className="shrink-0 px-5 pt-3 pb-1 flex justify-end">
+            <div className="inline-flex rounded-lg bg-surface-muted p-0.5 border border-hairline">
+              <button
+                type="button"
+                onClick={() => setIs2P(false)}
+                className={`px-3 py-1 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
+                  !is2P ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                1 người
+              </button>
+              <button
+                type="button"
+                onClick={() => setIs2P(true)}
+                className={`px-3 py-1 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
+                  is2P ? 'bg-accent text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                }`}
+              >
+                2 người
+              </button>
             </div>
-            {twoPlayerMode && (
-              <div className="inline-flex rounded-lg bg-surface-muted p-0.5 border border-hairline">
-                <button
-                  type="button"
-                  onClick={() => setIs2P(false)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
-                    !is2P ? 'bg-surface text-ink shadow-xs' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  1 người
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIs2P(true)}
-                  className={`px-3 py-1 text-xs font-semibold rounded-md cursor-pointer transition-colors ${
-                    is2P ? 'bg-accent text-white shadow-xs' : 'text-ink-muted hover:text-ink'
-                  }`}
-                >
-                  2 người
-                </button>
-              </div>
-            )}
           </div>
         )}
 
@@ -811,7 +887,7 @@ export function GameStage({
           className={`flex-1 min-h-0 flex flex-col ${
             isFullscreen
               ? 'p-0 overflow-hidden'
-              : 'px-5 py-4 overflow-y-auto overscroll-contain custom-scrollbar'
+              : `p-3 sm:p-5 ${isWideStage || game.externalUrl ? '' : 'max-w-4xl mx-auto w-full'}`
           }`}
         >
           <div
@@ -833,16 +909,24 @@ export function GameStage({
             )}
           </div>
         </div>
+      </div>
 
-        {/* Quiet how-to-play footer */}
-        {!isFullscreen && (
-        <div className="shrink-0 px-5 py-3 border-t border-hairline bg-surface text-xs text-ink-muted space-y-1">
-          <p>
-            <strong className="font-medium text-ink">Cách chơi: </strong>
+      {/* Dedicated game info & instructions section */}
+      {!isFullscreen && (
+        <div className="mt-6 rounded-2xl border border-hairline bg-surface p-5 sm:p-7 space-y-3">
+          <p className="text-sm sm:text-base text-ink leading-relaxed">{game.description}</p>
+          <p className="text-sm text-ink-muted leading-relaxed">
+            <strong className="font-semibold text-ink">Cách chơi: </strong>
             {game.howToPlay}
           </p>
+          <p className="text-xs text-ink-muted pt-2 border-t border-hairline flex flex-wrap items-center gap-x-2 gap-y-1">
+            <span>Đường dẫn riêng:</span>
+            <code className="font-mono text-ink bg-surface-muted px-2 py-0.5 rounded">
+              {canonicalGameUrl}
+            </code>
+          </p>
           {game.externalUrl && (
-            <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="text-xs text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>
                 Đối với game từ trang website bên ngoài, chúng tôi chỉ thực hiện nhúng trang web gốc để chia sẻ, chúng tôi hoàn toàn không sao chép game.
               </span>
@@ -893,8 +977,46 @@ export function GameStage({
             </p>
           )}
         </div>
-        )}
-      </div>
-    </div>
+      )}
+
+      {/* Related games strip */}
+      {!isFullscreen && relatedGames.length > 0 && (
+        <section aria-labelledby="related-games-heading" className="mt-10">
+          <h2 id="related-games-heading" className="font-display text-xl sm:text-2xl font-bold text-ink tracking-tight mb-5">
+            Trò chơi tương tự
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {relatedGames.map((rel) => (
+              <a
+                key={rel.id}
+                href={buildAppUrl(`/${rel.id}`, baseUrl)}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.button === 0 && onSelectGame) {
+                    e.preventDefault();
+                    onSelectGame(rel.id);
+                  }
+                }}
+                className="group block rounded-xl border border-hairline bg-surface overflow-hidden hover:border-accent/50 transition-colors"
+              >
+                <div className="aspect-[360/210] overflow-hidden" style={{backgroundColor: rel.bgTone}}>
+                  <GameCoverMedia
+                    gameId={rel.id}
+                    coverImage={rel.coverImage}
+                    title={rel.title}
+                    className="w-full h-full object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+                  />
+                </div>
+                <div className="p-3.5">
+                  <p className="text-[11px] text-ink-muted mb-0.5">{rel.categoryLabel}</p>
+                  <p className="font-display text-base font-bold text-ink group-hover:text-accent transition-colors truncate">
+                    {rel.title}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </section>
   );
 }

@@ -4,7 +4,16 @@ export type ClassroomGroupId = 'bai-hoc' | 'dua-thu' | 'vong-quay' | 'hoat-hinh'
 
 export type FilterKey = 'all' | GameCategory | 'bon-nguoi' | 'favorites';
 
-export type SortKey = 'featured' | 'most-played' | 'title';
+export type SortKey = 'featured' | 'most-played' | 'most-liked' | 'title';
+
+export type RankingMode = 'score' | 'plays' | 'likes';
+
+export interface GameStatEntry {
+  gameId: string;
+  plays: number;
+  likes: number;
+  score: number;
+}
 
 export type GameState = 'TITLE_MENU' | 'PLAYING' | 'GAME_OVER';
 

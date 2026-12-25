@@ -2,6 +2,7 @@ export interface GameProgress {
   highScores: Record<string, number>;
   playCounts: Record<string, number>;
   favorites: string[];
+  likedGames: string[];
   muted: boolean;
   wheelPresets?: Record<string, string[]>;
 }
@@ -12,6 +13,7 @@ const DEFAULT_PROGRESS: GameProgress = {
   highScores: {},
   playCounts: {},
   favorites: [],
+  likedGames: [],
   muted: false,
 };
 
@@ -25,6 +27,7 @@ export function loadProgress(): GameProgress {
       highScores: parsed.highScores && typeof parsed.highScores === 'object' ? parsed.highScores : {},
       playCounts: parsed.playCounts && typeof parsed.playCounts === 'object' ? parsed.playCounts : {},
       favorites: Array.isArray(parsed.favorites) ? parsed.favorites : [],
+      likedGames: Array.isArray(parsed.likedGames) ? parsed.likedGames : [],
       muted: Boolean(parsed.muted),
       wheelPresets:
         parsed.wheelPresets && typeof parsed.wheelPresets === 'object'

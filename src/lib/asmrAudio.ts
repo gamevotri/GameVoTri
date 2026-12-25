@@ -4,7 +4,7 @@
 // and seamless ambient loops. Falls back to subtle Web Audio synthesis only while
 // a buffer is still decoding so the very first tap always responds instantaneously.
 
-const AUDIO_BASE = `${import.meta.env.BASE_URL}audio/asmr/`;
+const AUDIO_BASE = `${(import.meta.env && import.meta.env.BASE_URL) || '/'}audio/asmr/`;
 
 const SAMPLE_URLS = {
   // Real bubble wrap pops & plastic tactile button pops

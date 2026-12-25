@@ -29,8 +29,8 @@ test('all 266 games from the attached feed exist in GAMES with trimmed URLs and 
   }
 });
 
-test('all catalog game IDs remain unique with 823 total games', () => {
-  assert.equal(GAMES.length, 823);
+test('all catalog game IDs remain unique with 822 total games', () => {
+  assert.equal(GAMES.length, 822);
   const ids = GAMES.map((g) => g.id);
   assert.equal(new Set(ids).size, ids.length);
 });

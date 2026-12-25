@@ -1,50 +1,67 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {getSitePageDefinition} from '../data/sitePages';
 import {
-  getDocumentTitleForPage,
-  getRouteConfig,
-  HOME_DOCUMENT_TITLE,
+  APP_NAV_ROUTES,
+  buildAppUrl,
+  getDocumentTitleForGame,
+  resolveAppPageFromLocation,
+  resolveGameIdFromLocation,
+  resolveRuntimeBaseUrl,
   resolveSitePageFromLocation,
-  SITE_ROUTES,
+  stripBasePath,
 } from './siteRoutes';
 
-test('resolveSitePageFromLocation matches all five policy and info routes', () => {
-  assert.equal(resolveSitePageFromLocation('/chinh-sach-bao-mat'), 'privacy');
-  assert.equal(resolveSitePageFromLocation('/dieu-khoan-dich-vu'), 'terms');
-  assert.equal(resolveSitePageFromLocation('/gioi-thieu'), 'about');
-  assert.equal(resolveSitePageFromLocation('/ban-quyen-dmca'), 'dmca');
-  assert.equal(resolveSitePageFromLocation('/chinh-sach-noi-dung'), 'content-policy');
+test('APP_NAV_ROUTES defines all 7 required top-level pages with unique paths', () => {
+  assert.equal(APP_NAV_ROUTES.length, 7);
+  const labels = APP_NAV_ROUTES.map((r) => r.label);
+  assert.deepEqual(labels, [
+    'Trang chủ',
+    'Nổi bật',
+    'ASMR',
+    '2 người chơi',
+    'Cho lớp học',
+    'Yêu thích',
+    'Giải đấu',
+  ]);
+  assert.equal(new Set(APP_NAV_ROUTES.map((r) => r.path)).size, 7);
 });
 
-test('resolveSitePageFromLocation handles trailing slashes, hashes, and unknown paths', () => {
-  assert.equal(resolveSitePageFromLocation('/chinh-sach-bao-mat/'), 'privacy');
-  assert.equal(resolveSitePageFromLocation('/GIOI-THIEU?ref=footer'), 'about');
-  assert.equal(resolveSitePageFromLocation('/', '#/ban-quyen-dmca'), 'dmca');
-  assert.equal(resolveSitePageFromLocation('/'), null);
-  assert.equal(resolveSitePageFromLocation('/khong-ton-tai'), null);
+test('stripBasePath, buildAppUrl, and resolveRuntimeBaseUrl support /GameVoTri/ accurately', () => {
+  assert.equal(stripBasePath('/asmr', '/'), '/asmr');
+  assert.equal(stripBasePath('/GameVoTri', '/GameVoTri/'), '/');
+  assert.equal(stripBasePath('/GameVoTri/', '/GameVoTri/'), '/');
+  assert.equal(stripBasePath('/GameVoTri/asmr/', '/GameVoTri/'), '/asmr');
+  assert.equal(buildAppUrl('/', '/GameVoTri/'), '/GameVoTri/');
+  assert.equal(buildAppUrl('/cho-lop-hoc', '/GameVoTri/'), '/GameVoTri/cho-lop-hoc');
+  assert.equal(buildAppUrl('/gioi-thieu', '/GameVoTri/'), '/GameVoTri/gioi-thieu');
+  assert.equal(buildAppUrl('/giai-dau', '/'), '/giai-dau');
+  assert.equal(resolveRuntimeBaseUrl('/', '/GameVoTri/'), '/GameVoTri/');
+  assert.equal(resolveRuntimeBaseUrl('/', '/GameVoTri/noi-bat'), '/GameVoTri/');
+  assert.equal(resolveRuntimeBaseUrl('/GameVoTri/', '/GameVoTri/asmr'), '/GameVoTri/');
+  assert.equal(resolveRuntimeBaseUrl('/', '/noi-bat'), '/');
 });
 
-test('getDocumentTitleForPage returns specific titles for every route and home', () => {
-  assert.equal(getDocumentTitleForPage(null), HOME_DOCUMENT_TITLE);
-  for (const route of SITE_ROUTES) {
-    assert.equal(getDocumentTitleForPage(route.id), route.documentTitle);
-    assert.equal(getRouteConfig(route.id).path, route.path);
-  }
+test('resolveAppPageFromLocation resolves every page path and hash fallback', () => {
+  assert.equal(resolveAppPageFromLocation('/', ''), 'home');
+  assert.equal(resolveAppPageFromLocation('/noi-bat', ''), 'featured');
+  assert.equal(resolveAppPageFromLocation('/asmr', ''), 'asmr');
+  assert.equal(resolveAppPageFromLocation('/2-nguoi-choi', ''), 'two-player');
+  assert.equal(resolveAppPageFromLocation('/cho-lop-hoc', ''), 'classroom');
+  assert.equal(resolveAppPageFromLocation('/yeu-thich', ''), 'favorites');
+  assert.equal(resolveAppPageFromLocation('/giai-dau', ''), 'tournament');
+  assert.equal(resolveAppPageFromLocation('/GameVoTri', '', '/GameVoTri/'), 'home');
+  assert.equal(resolveAppPageFromLocation('/GameVoTri/2-nguoi-choi', '', '/GameVoTri/'), 'two-player');
+  assert.equal(resolveAppPageFromLocation('/GameVoTri/', '#/cho-lop-hoc', '/GameVoTri/'), 'classroom');
+  assert.equal(resolveSitePageFromLocation('/GameVoTri/gioi-thieu', '', '/GameVoTri/'), 'about');
 });
 
-test('getSitePageDefinition provides structured sections and live catalog stats', () => {
-  const stats = {totalGames: 534, localGames: 361, externalGames: 173};
-  for (const route of SITE_ROUTES) {
-    const def = getSitePageDefinition(route.id, stats);
-    assert.ok(def.title.length > 0);
-    assert.ok(def.summary.length > 20);
-    assert.ok(def.sections.length >= 4);
-  }
-
-  const about = getSitePageDefinition('about', stats);
-  assert.equal(about.highlights?.[0].value, '534 trò');
-
-  const dmca = getSitePageDefinition('dmca', stats);
-  assert.ok(dmca.dmcaTemplate?.includes('DMCA'));
+test('resolveGameIdFromLocation resolves dedicated game URLs without colliding with site routes', () => {
+  const valid = new Set(['bam-nut-vo-tri', 'ran-san-moi', 'cls-duck-race']);
+  assert.equal(resolveGameIdFromLocation('/bam-nut-vo-tri', '', '/', valid), 'bam-nut-vo-tri');
+  assert.equal(resolveGameIdFromLocation('/GameVoTri/ran-san-moi', '', '/GameVoTri/', valid), 'ran-san-moi');
+  assert.equal(resolveGameIdFromLocation('/GameVoTri/', '#/cls-duck-race', '/GameVoTri/', valid), 'cls-duck-race');
+  assert.equal(resolveGameIdFromLocation('/GameVoTri/noi-bat', '', '/GameVoTri/', valid), null);
+  assert.equal(resolveGameIdFromLocation('/GameVoTri/gioi-thieu', '', '/GameVoTri/', valid), null);
+  assert.equal(resolveGameIdFromLocation('/GameVoTri/khong-ton-tai', '', '/GameVoTri/', valid), null);
+  assert.equal(getDocumentTitleForGame('Rắn Săn Mồi'), 'Rắn Săn Mồi — Game Vô Tri');
 });

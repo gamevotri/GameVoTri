@@ -8,8 +8,20 @@ import {
   stepFrameScale,
 } from './embedFrame';
 
-test('computeEmbedFrameBox fits 16:9 centered cleanly inside wide container', () => {
+test('DEFAULT_EMBED_FRAME_SETTINGS uses full frame (Đầy khung) by default', () => {
+  assert.equal(DEFAULT_EMBED_FRAME_SETTINGS.preset, 'full');
   const box = computeEmbedFrameBox(960, 600, DEFAULT_EMBED_FRAME_SETTINGS);
+  assert.equal(box.width, 960);
+  assert.equal(box.height, 600);
+  assert.equal(box.cssScaleClass, 'scale-100');
+});
+
+test('computeEmbedFrameBox fits 16:9 centered cleanly inside wide container', () => {
+  const box = computeEmbedFrameBox(960, 600, {
+    preset: '16:9',
+    scalePct: 100,
+    centered: true,
+  });
   assert.equal(box.width, 960);
   assert.equal(box.height, 540);
   assert.equal(box.cssScaleClass, 'scale-100');
