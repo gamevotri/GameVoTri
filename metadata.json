@@ -1,0 +1,8 @@
+{
+  "name": "Remix Game Vô Tri",
+  "description": "Trang web tổng hợp các mini-game vui nhộn, xả stress và giết thời gian chơi ngay trên trình duyệt.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

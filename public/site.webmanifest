@@ -1,0 +1,28 @@
+{
+  "name": "Game Vô Tri",
+  "short_name": "Game Vô Tri",
+  "description": "Trang web tổng hợp các mini-game vui nhộn, xả stress và giết thời gian chơi ngay trên trình duyệt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#f6f4ef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

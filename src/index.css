@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f6f4ef;
+  --color-surface: #ffffff;
+  --color-surface-muted: #ece9e1;
+  --color-ink: #1a1917;
+  --color-ink-muted: #5d5952;
+  --color-hairline: #e2dfd7;
+  --color-accent: #e04626;
+  --color-accent-hover: #c93b1d;
+  --color-sage: #2d6a54;
+  --color-amber-warm: #d4931d;
+  --color-slate-ink: #2c3a4b;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Calm educational workspace tokens scoped exclusively to classroom views */
+.classroom-studio {
+  --color-paper: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #edf1f5;
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+  --color-hairline: #dde4ec;
+  --color-accent: #0f766e;
+  --color-accent-hover: #0d625c;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.classroom-studio :is(button, a, input, select, textarea):focus-visible {
+  outline: 2px solid #0f766e;
+  outline-offset: 2px;
+}
+
+/* Reusable 3D spatial depth & flip utilities */
+.scene-3d {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.card-3d-hover {
+  transform-style: preserve-3d;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .card-3d-hover {
+  transform: perspective(900px) rotateX(2.5deg) rotateY(-2.5deg) translateY(-3px);
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.22);
+}
+
+.keycap-3d {
+  box-shadow:
+    0 10px 0 0 #334155,
+    0 14px 22px rgba(15, 23, 42, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
+  transform: perspective(800px) rotateX(8deg) translateY(0);
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+
+.keycap-3d:active,
+.keycap-3d[data-pressed='true'] {
+  box-shadow:
+    0 2px 0 0 #334155,
+    0 4px 10px rgba(15, 23, 42, 0.24),
+    inset 0 2px 0 rgba(255, 255, 255, 0.6);
+  transform: perspective(800px) rotateX(10deg) translateY(8px);
+}
+
+@keyframes stamp-pop-3d {
+  0% {
+    transform: perspective(600px) rotateY(90deg) scale(0.85);
+  }
+  65% {
+    transform: perspective(600px) rotateY(-8deg) scale(1.06);
+  }
+  100% {
+    transform: perspective(600px) rotateY(0deg) scale(1);
+  }
+}
+
+.animate-stamp-3d {
+  animation: stamp-pop-3d 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle always-accessible vertical scrollbar for tall games & classroom tools */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(71, 85, 105, 0.45) transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.04);
+  border-radius: 999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(71, 85, 105, 0.4);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(71, 85, 105, 0.65);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -44px);
+  }
+}
+
+@keyframes card-flip-in {
+  0% {
+    transform: rotateY(90deg) scale(0.96);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotateY(0deg) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-float-up {
+  animation: float-up 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-card-flip {
+  animation: card-flip-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tile-spawn {
+  0% {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes tile-merge {
+  0% {
+    transform: scale(0.92);
+  }
+  45% {
+    transform: scale(1.16);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes mole-rise {
+  0% {
+    opacity: 0.4;
+    transform: translateY(58%) scaleY(0.72);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-6%) scaleY(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+@keyframes game-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(2px, 2px); }
+}
+
+.animate-tile-spawn {
+  animation: tile-spawn 170ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tile-merge {
+  animation: tile-merge 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-mole-rise {
+  animation: mole-rise 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-game-shake {
+  animation: game-shake 220ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop-in,
+  .animate-float-up,
+  .animate-card-flip,
+  .animate-tile-spawn,
+  .animate-tile-merge,
+  .animate-mole-rise,
+  .animate-game-shake,
+  .animate-stamp-3d {
+    animation: none;
+  }
+  .group:hover .card-3d-hover {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
