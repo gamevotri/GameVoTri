@@ -245,7 +245,7 @@ export function NavbarSearch({
                     setOpen(false);
                     onSubmitSearch(trimmed);
                   }}
-                  className="w-full px-3 py-2 rounded-lg bg-ink hover:bg-[#2f2d29] text-white text-xs font-semibold flex items-center justify-between cursor-pointer transition-colors"
+                  className="w-full px-3 py-2 rounded-lg bg-ink hover:opacity-90 text-paper text-xs font-semibold flex items-center justify-between cursor-pointer transition-opacity"
                 >
                   <span>
                     {matchedGames.length > 0

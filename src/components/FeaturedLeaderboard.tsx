@@ -31,7 +31,7 @@ const RANKING_TABS: Array<{id: RankingMode; label: string}> = [
 
 function getRankBadgeClass(rank: number): string {
   if (rank === 1) return 'bg-accent text-white';
-  if (rank === 2) return 'bg-ink text-white';
+  if (rank === 2) return 'bg-ink text-paper';
   if (rank === 3) return 'bg-[#0f766e] text-white';
   return 'bg-surface-muted text-ink-muted';
 }
@@ -192,7 +192,7 @@ export function FeaturedLeaderboard({
                     aria-label={liked ? `Bỏ like ${game.title}` : `Like ${game.title}`}
                     className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap disabled:opacity-60 ${
                       liked
-                        ? 'border-accent/40 bg-[#fdece8] text-accent'
+                        ? 'border-accent/40 bg-[#fdece8] dark:bg-accent/15 text-accent'
                         : 'border-hairline bg-paper text-ink-muted hover:text-ink hover:bg-surface-muted'
                     }`}
                   >
@@ -203,7 +203,7 @@ export function FeaturedLeaderboard({
                   <button
                     type="button"
                     onClick={() => onPlayGame(game.id)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink hover:bg-[#2f2d29] text-white text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink hover:opacity-90 text-paper text-xs font-semibold transition-opacity cursor-pointer whitespace-nowrap"
                   >
                     <span>Chơi ngay</span>
                   </button>

@@ -283,11 +283,15 @@ export function Vn3DGames({gameId, muted, onScore, onPlayStart}: Vn3DGameProps) 
       let pulseSprayTimer = 0;
       let lastPointerOnPig = false;
 
+      const initialTotalDirt = Math.max(
+        0.001,
+        rig.mudMeshes.reduce((s, m) => s + Number(m.userData.dirt ?? 0), 0),
+      );
+
       const updateCleanPct = (lastCleanLabel?: string) => {
         if (rig.mudMeshes.length === 0) return;
-        const avgRemaining =
-          rig.mudMeshes.reduce((s, m) => s + Number(m.userData.dirt ?? 0), 0) / rig.mudMeshes.length;
-        const pct = Math.min(100, Math.round((1 - avgRemaining) * 100));
+        const remaining = rig.mudMeshes.reduce((s, m) => s + Number(m.userData.dirt ?? 0), 0);
+        const pct = Math.max(0, Math.min(100, Math.round((1 - remaining / initialTotalDirt) * 100)));
         setPrimaryValue(pct);
         onScoreRef.current(pct, 'higher');
         if (pct >= 100) {
@@ -323,7 +327,13 @@ export function Vn3DGames({gameId, muted, onScore, onPlayStart}: Vn3DGameProps) 
               m.visible = next > 0.04;
             } else {
               const hasSoap = Number(m.userData.soapBoost ?? 0) > 0;
-              const mult = hasSoap ? 2.15 : 1.0;
+              const isStubborn = Boolean(m.userData.stubborn);
+              let mult = 0;
+              if (isStubborn) {
+                mult = hasSoap ? 2.3 : 0.0; // stubborn mud only cleans when soap is combined with water!
+              } else {
+                mult = hasSoap ? 2.0 : 0.4;
+              }
               const next = Math.max(0, dirt - cfg.power * falloff * mult);
               m.userData.dirt = next;
               const [sx, sy, sz] = (m.userData.origScale as [number, number, number]) || [0.4, 0.3, 0.2];
@@ -331,8 +341,11 @@ export function Vn3DGames({gameId, muted, onScore, onPlayStart}: Vn3DGameProps) 
               m.scale.set(sx * k, sy * k, sz * k);
               (m.material as THREE.MeshStandardMaterial).opacity = Math.max(0, next * 0.96);
               m.visible = next > 0.04;
+              hitKindLabel = String(m.userData.kindLabel || 'mảng bẩn');
+              if (isStubborn && !hasSoap) {
+                hitKindLabel = `${hitKindLabel} (Cần bôi xà phòng kết hợp nước!)`;
+              }
             }
-            hitKindLabel = String(m.userData.kindLabel || 'mảng bẩn');
             touched++;
           }
         }

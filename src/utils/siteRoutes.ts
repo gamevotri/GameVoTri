@@ -195,9 +195,29 @@ export function resolveAppPageFromLocation(
   return 'home';
 }
 
+export const HIDDEN_GAME_LIST_PATH = '/gioi-thieu/danh-sach-game';
+export const HIDDEN_GAME_LIST_TITLE = 'Danh sách game — Game Vô Tri';
+
+export function isHiddenGameListRoute(
+  pathname: string,
+  hash = '',
+  baseUrl = '/',
+): boolean {
+  const normalizedPath = stripBasePath(pathname, baseUrl);
+  if (normalizedPath === HIDDEN_GAME_LIST_PATH) return true;
+
+  if (hash.startsWith('#/')) {
+    const normalizedHashPath = stripBasePath(hash.slice(1), '/');
+    if (normalizedHashPath === HIDDEN_GAME_LIST_PATH) return true;
+  }
+
+  return false;
+}
+
 const RESERVED_ROUTE_PATHS = new Set([
   ...APP_NAV_ROUTES.map((r) => r.path),
   ...SITE_ROUTES.map((r) => r.path),
+  HIDDEN_GAME_LIST_PATH,
 ]);
 
 const GAME_ID_PATH_REGEX = /^\/([a-zA-Z0-9_-]{1,128})$/;

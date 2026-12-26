@@ -156,7 +156,7 @@ export function ExternalEmbedStage({
                   aria-pressed={active}
                   className={`px-2 py-1 rounded-md font-medium transition-colors cursor-pointer whitespace-nowrap ${
                     active
-                      ? 'bg-ink text-white'
+                      ? 'bg-ink text-paper'
                       : 'bg-surface-muted text-ink-muted hover:text-ink'
                   }`}
                 >

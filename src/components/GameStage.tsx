@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {ArrowLeft, Check, ExternalLink, GraduationCap, Heart, Maximize2, Minimize2, Share2, Shuffle, ThumbsUp, Volume2, VolumeX} from 'lucide-react';
+import {ArrowLeft, Check, ExternalLink, GraduationCap, Heart, Maximize2, Minimize2, Share2, Shuffle, Tag, ThumbsUp, Volume2, VolumeX} from 'lucide-react';
 import {formatCompactCount} from '../utils/gameRanking';
 import {buildAppUrl, SITE_CANONICAL_URL} from '../utils/siteRoutes';
 import {AutoZoomFullscreenFrame} from './AutoZoomFullscreenFrame';
@@ -120,6 +120,7 @@ interface GameStageProps {
   onPlayStart: (gameId: string) => void;
   onPickAnother: () => void;
   onSelectGame?: (gameId: string) => void;
+  onSelectTag?: (tag: string) => void;
   classroomUiMode?: 'classroom' | 'game';
   onSwitchClassroomUiMode?: (mode: 'classroom' | 'game') => void;
   onSelectClassroomTool?: (gameId: string) => void;
@@ -143,6 +144,7 @@ export function GameStage({
   onPlayStart,
   onPickAnother,
   onSelectGame,
+  onSelectTag,
   classroomUiMode = 'classroom',
   onSwitchClassroomUiMode,
   onSelectClassroomTool,
@@ -170,16 +172,20 @@ export function GameStage({
 
   const twoPlayerMode = TWO_PLAYER_MAP[game.id];
   const canonicalGameUrl = `${SITE_CANONICAL_URL.replace(/\/+$/, '')}/${game.id}`;
+  const shareGameUrl =
+    typeof window !== 'undefined'
+      ? `${window.location.origin}${buildAppUrl(`/${game.id}`, baseUrl)}`
+      : canonicalGameUrl;
 
   const handleCopyShareLink = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(canonicalGameUrl);
+      await navigator.clipboard.writeText(shareGameUrl);
       setCopiedLink(true);
       window.setTimeout(() => setCopiedLink(false), 2200);
     } catch {
       setCopiedLink(false);
     }
-  }, [canonicalGameUrl]);
+  }, [shareGameUrl]);
 
   useEffect(() => {
     setView3D(game.id !== 'vong-quay');
@@ -859,6 +865,16 @@ export function GameStage({
               </button>
               <button
                 type="button"
+                onClick={handleCopyShareLink}
+                aria-label="Chia sẻ và sao chép đường dẫn trò chơi"
+                title={copiedLink ? 'Đã sao chép đường dẫn' : 'Sao chép đường dẫn trò chơi'}
+                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-hairline text-xs font-medium bg-paper text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
+              >
+                {copiedLink ? <Check className="w-3.5 h-3.5 text-[#0f766e]" /> : <Share2 className="w-3.5 h-3.5" />}
+                <span>{copiedLink ? 'Đã sao chép' : 'Chia sẻ'}</span>
+              </button>
+              <button
+                type="button"
                 onClick={() => onToggleFavorite(game.id)}
                 aria-label={isFavorite ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
                 title={isFavorite ? 'Bỏ yêu thích' : 'Lưu vào Yêu thích'}
@@ -867,16 +883,6 @@ export function GameStage({
                 }`}
               >
                 <Heart className={`w-4 h-4 ${isFavorite ? 'fill-current' : ''}`} />
-              </button>
-              <button
-                type="button"
-                onClick={handleCopyShareLink}
-                aria-label="Sao chép đường dẫn trò chơi"
-                title={canonicalGameUrl}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg border border-hairline text-xs font-medium bg-paper text-ink-muted hover:text-ink hover:bg-surface-muted transition-colors cursor-pointer whitespace-nowrap"
-              >
-                {copiedLink ? <Check className="w-3.5 h-3.5 text-[#0f766e]" /> : <Share2 className="w-3.5 h-3.5" />}
-                <span>{copiedLink ? 'Đã sao chép' : 'Chia sẻ'}</span>
               </button>
               {!game.externalUrl && (
                 <button
@@ -973,12 +979,25 @@ export function GameStage({
             <strong className="font-semibold text-ink">Cách chơi: </strong>
             {game.howToPlay}
           </p>
-          <p className="text-xs text-ink-muted pt-2 border-t border-hairline flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span>Đường dẫn riêng:</span>
-            <code className="font-mono text-ink bg-surface-muted px-2 py-0.5 rounded">
-              {canonicalGameUrl}
-            </code>
-          </p>
+          {game.tags && game.tags.length > 0 && (
+            <div className="pt-2.5 border-t border-hairline flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted mr-0.5">
+                <Tag className="w-3.5 h-3.5 text-accent" aria-hidden="true" />
+                <span>Tags:</span>
+              </span>
+              {game.tags.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => onSelectTag?.(tag)}
+                  aria-label={`Tìm trò chơi theo tag ${tag}`}
+                  className="px-2.5 py-1 rounded-md border border-hairline bg-paper hover:bg-surface-muted hover:border-accent/50 hover:text-accent text-xs font-medium text-ink transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          )}
           {game.externalUrl && (
             <p className="text-xs text-ink-muted flex flex-wrap items-center gap-x-2 gap-y-1">
               <span>

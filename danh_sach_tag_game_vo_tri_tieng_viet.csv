@@ -1,0 +1,765 @@
+﻿STT,Tag,Nhóm,Quy tắc sử dụng
+1,Trò chơi hành động,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+2,Trò chơi phiêu lưu,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+3,Trò chơi giải đố,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+4,Trò chơi trí tuệ,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+5,Trò chơi phản xạ,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+6,Trò chơi thư giãn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+7,Trò chơi mô phỏng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+8,Trò chơi nhập vai,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+9,Trò chơi chiến thuật,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+10,Trò chơi sinh tồn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+11,Trò chơi đua xe,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+12,Trò chơi thể thao,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+13,Trò chơi âm nhạc,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+14,Trò chơi nhịp điệu,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+15,Trò chơi bắn súng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+16,Trò chơi đối kháng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+17,Trò chơi vượt chướng ngại vật,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+18,Trò chơi chạy vô tận,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+19,Trò chơi xếp hình,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+20,Trò chơi ghép hình,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+21,Trò chơi xếp khối,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+22,Trò chơi tìm đồ vật,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+23,Trò chơi tìm điểm khác biệt,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+24,Trò chơi ghi nhớ,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+25,Trò chơi đố vui,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+26,Trò chơi hỏi đáp,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+27,Trò chơi giáo dục,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+28,Trò chơi cờ bàn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+29,Trò chơi bài,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+30,Trò chơi may rủi,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+31,Trò chơi nhàn rỗi,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+32,Trò chơi nhấn liên tục,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+33,Trò chơi quản lý,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+34,Trò chơi xây dựng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+35,Trò chơi chăm sóc,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+36,Trò chơi làm đẹp,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+37,Trò chơi thời trang,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+38,Trò chơi nấu ăn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+39,Trò chơi dọn dẹp,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+40,Trò chơi vệ sinh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+41,Trò chơi trang trí,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+42,Trò chơi trồng trọt,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+43,Trò chơi câu cá,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+44,Trò chơi săn bắt,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+45,Trò chơi lái xe,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+46,Trò chơi bay lượn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+47,Trò chơi parkour,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+48,Trò chơi bắn bóng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+49,Trò chơi phá gạch,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+50,Trò chơi xếp bài,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+51,Trò chơi tô màu,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+52,Trò chơi vẽ tranh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+53,Trò chơi tô điểm,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+54,Trò chơi tương tác,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+55,Trò chơi tiệc tùng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+56,Trò chơi lớp học,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+57,Trò chơi nhiều người,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+58,Trò chơi một người,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+59,Trò chơi hợp tác,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+60,Trò chơi cạnh tranh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+61,Trò chơi giải trí nhanh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+62,Trò chơi thử thách,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+63,Trò chơi vật lý,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+64,Trò chơi chiến tranh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+65,Trò chơi phòng thủ,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+66,Trò chơi thủ thành,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+67,Trò chơi khám phá,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+68,Trò chơi kinh dị,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+69,Trò chơi bí ẩn,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+70,Trò chơi trinh thám,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+71,Trò chơi tình huống,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+72,Trò chơi giả lập cuộc sống,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+73,Trò chơi chăm sóc thú cưng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+74,Trò chơi làm bánh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+75,Trò chơi pha chế,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+76,Trò chơi phục vụ khách,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+77,Trò chơi quản lý nhà hàng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+78,Trò chơi quản lý cửa hàng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+79,Trò chơi quản lý nông trại,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+80,Trò chơi quản lý thành phố,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+81,Trò chơi mô phỏng giao thông,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+82,Trò chơi mô phỏng phương tiện,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+83,Trò chơi mô phỏng nghề nghiệp,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+84,Trò chơi mô phỏng phá hủy,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+85,Trò chơi mô phỏng vật lý,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+86,Trò chơi mô phỏng thiên nhiên,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+87,Trò chơi mô phỏng động vật,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+88,Trò chơi mô phỏng làm đẹp,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+89,Trò chơi mô phỏng nấu nướng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+90,Trò chơi mô phỏng vệ sinh,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+91,Trò chơi mô phỏng xây dựng,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+92,Trò chơi chiến thuật thời gian thực,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+93,Trò chơi chiến thuật theo lượt,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+94,Trò chơi sinh tồn nhiều người,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+95,Trò chơi đấu trường,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+96,Trò chơi đấu đội,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+97,Trò chơi đấu tay đôi,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+98,Trò chơi đua thời gian,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+99,Trò chơi vượt ải,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+100,Trò chơi thu thập vật phẩm,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+101,Trò chơi khám phá thế giới mở,Thể loại trò chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+102,Nhấn nút,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+103,Nhấn liên tục,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+104,Chạm màn hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+105,Chạm một lần,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+106,Vuốt màn hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+107,Kéo và thả,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+108,Nhấp chuột,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+109,Giữ để thao tác,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+110,Thả đúng thời điểm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+111,Bấm đúng nhịp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+112,Bấm thật nhanh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+113,Phản ứng tức thì,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+114,Né vật cản,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+115,Tránh chướng ngại vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+116,Vượt chướng ngại vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+117,Nhảy qua vật cản,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+118,Chạy và nhảy,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+119,Leo trèo,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+120,Đu dây,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+121,Trượt xuống,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+122,Lăn qua chướng ngại,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+123,Bay qua chướng ngại,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+124,Điều khiển nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+125,Điều khiển phương tiện,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+126,Lái xe vượt địa hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+127,Rẽ đúng hướng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+128,Giữ thăng bằng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+129,Tăng tốc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+130,Phanh đúng lúc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+131,Drift qua khúc cua,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+132,Đua về đích,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+133,Chạy đua tính giờ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+134,Thu thập tiền xu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+135,Thu thập vật phẩm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+136,Nhặt đồ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+137,Tìm chìa khóa,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+138,Mở khóa,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+139,Thoát khỏi mê cung,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+140,Thoát khỏi căn phòng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+141,Tìm đường đi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+142,Dẫn đường cho nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+143,Vẽ đường đi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+144,Nối các điểm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+145,Nối các vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+146,Ghép các cặp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+147,Ghép hình giống nhau,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+148,Lật thẻ tìm cặp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+149,Tìm hình khác biệt,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+150,Tìm đồ vật ẩn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+151,Tìm từ bị ẩn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+152,Đoán từ bí mật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+153,Đoán chữ cái,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+154,Đoán con số,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+155,Giải mật mã,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+156,Giải câu đố,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+157,Sắp xếp chữ cái,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+158,Sắp xếp con số,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+159,Sắp xếp đồ vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+160,Phân loại màu sắc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+161,Phân loại hình khối,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+162,Xếp các khối,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+163,Xếp chồng vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+164,Xoay khối hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+165,Xây tháp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+166,Giữ tháp không đổ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+167,Cân bằng vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+168,Phá vỡ khối gạch,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+169,Bắn bóng vào mục tiêu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+170,Bắn trúng mục tiêu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+171,Ném bóng chính xác,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+172,Ném vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+173,Đập mục tiêu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+174,Bắt vật thể rơi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+175,Đỡ vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+176,Hứng đồ vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+177,Tránh đạn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+178,Bắn kẻ địch,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+179,Đánh bại đối thủ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+180,Đẩy đối thủ khỏi sàn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+181,Kéo co,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+182,Đấu vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+183,Đấu kiếm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+184,Đấu súng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+185,Phòng thủ căn cứ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+186,Bảo vệ thành trì,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+187,Xây dựng căn cứ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+188,Thu hoạch nông sản,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+189,Tưới cây,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+190,Gieo hạt,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+191,Chăm sóc cây trồng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+192,Cho thú ăn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+193,Tắm cho thú cưng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+194,Chải lông,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+195,Vuốt ve động vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+196,Chăm sóc thú bị bệnh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+197,Dọn chuồng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+198,Rửa xe,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+199,Rửa đồ vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+200,Lau kính,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+201,Chà rửa vết bẩn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+202,Cắt cỏ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+203,Nhổ cỏ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+204,Dọn phòng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+205,Sắp xếp căn phòng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+206,Gấp quần áo,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+207,Trang điểm nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+208,Làm tóc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+209,Chọn trang phục,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+210,Phối đồ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+211,Thiết kế ngoại hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+212,Làm móng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+213,Chăm sóc da,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+214,Nấu món ăn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+215,Làm bánh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+216,Pha đồ uống,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+217,Trang trí món ăn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+218,Phục vụ thực khách,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+219,Quản lý đơn hàng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+220,Mua bán hàng hóa,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+221,Chụp ảnh đúng lúc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+222,Bắt đúng khoảnh khắc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+223,Gõ phím theo nhịp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+224,Đánh đàn theo nhịp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+225,Nghe và ghi nhớ âm thanh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+226,Quan sát và ghi nhớ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+227,Chọn đáp án nhanh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+228,Tính toán nhanh,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+229,Đếm số lượng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+230,So sánh kích thước,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+231,Tìm quy luật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+232,Đoán kết quả,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+233,Quay vòng quay,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+234,Rút thăm ngẫu nhiên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+235,Tung xúc xắc,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+236,Tung đồng xu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+237,Chọn hộp bí ẩn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+238,Bốc thăm tên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+239,Chia đội ngẫu nhiên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+240,Chọn người chơi ngẫu nhiên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+241,Thi đấu tính điểm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+242,Chơi theo lượt,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+243,Phối hợp đồng đội,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+244,Điều khiển hai nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+245,Điều khiển nhiều nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+246,Chơi đối kháng trực tiếp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+247,Sống sót đến cuối cùng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+248,Trốn tìm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+249,Truy đuổi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+250,Lẩn trốn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+251,Tìm kẻ giả mạo,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+252,Suy luận tìm nội gián,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+253,Thu thập tài nguyên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+254,Chế tạo vật phẩm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+255,Kết hợp nguyên liệu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+256,Tiến hóa vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+257,Hợp nhất vật phẩm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+258,Nâng cấp nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+259,Mở rộng lãnh thổ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+260,Chiếm cứ điểm,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+261,Điều khiển đội quân,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+262,Xây dựng thành phố,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+263,Quản lý tài nguyên,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+264,Mở rộng nông trại,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+265,Khám phá bản đồ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+266,Tìm kho báu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+267,Vượt qua cạm bẫy,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+268,Giải cứu nhân vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+269,Đưa nhân vật về đích,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+270,Điều khiển máy bay,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+271,Điều khiển tàu thuyền,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+272,Điều khiển xe tăng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+273,Đỗ xe đúng chỗ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+274,Vượt xe trên đường,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+275,Né phương tiện giao thông,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+276,Đua xe địa hình,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+277,Đua xe mô tô,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+278,Đua xe công thức,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+279,Đá bóng vào khung thành,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+280,Ném bóng vào rổ,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+281,Đánh bóng bàn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+282,Đánh bi-a,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+283,Chơi gôn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+284,Trượt ván,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+285,Trượt tuyết,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+286,Nhảy qua bục,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+287,Nhảy theo nhịp,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+288,Chạy tiếp sức,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+289,Leo núi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+290,Lướt sóng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+291,Câu cá thi đấu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+292,Bắt cá bằng lưới,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+293,Đập bóng bay,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+294,Bóp vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+295,Cắt vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+296,Rót chất lỏng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+297,Trộn màu,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+298,Đổ cát,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+299,Xếp sỏi,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+300,Gõ vào đồ vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+301,Chạm vào bề mặt,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+302,Tạo hình bằng đất nặn,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+303,Cắt xà phòng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+304,Làm sạch bề mặt,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+305,Tạo hiệu ứng nước,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+306,Thổi bong bóng,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+307,Thổi bay vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+308,Kéo giãn vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+309,Làm biến dạng vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+310,Bật nảy vật thể,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+311,Phá hủy đồ vật,Cách chơi và thao tác,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+312,Làm đẹp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+313,Trang điểm,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+314,Thời trang,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+315,Phối trang phục,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+316,Thiết kế quần áo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+317,Spa thư giãn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+318,Chăm sóc cơ thể,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+319,Chăm sóc thú cưng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+320,Nuôi thú cưng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+321,Thú cưng dễ thương,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+322,Động vật hoang dã,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+323,Động vật nông trại,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+324,Động vật dưới nước,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+325,Động vật biết bay,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+326,Động vật tiền sử,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+327,Mèo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+328,Chó,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+329,Heo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+330,Vịt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+331,Gà,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+332,Cừu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+333,Bò,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+334,Ngựa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+335,Thỏ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+336,Hamster,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+337,Khỉ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+338,Ếch,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+339,Rắn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+340,Cá,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+341,Cá mập,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+342,Cá heo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+343,Côn trùng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+344,Muỗi,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+345,Ruồi,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+346,Gián,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+347,Khủng long,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+348,Kỳ lân,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+349,Capybara,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+350,Chim,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+351,Đại dương,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+352,Nông trại,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+353,Vườn cây,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+354,Trồng trọt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+355,Làm vườn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+356,Thiên nhiên,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+357,Rừng xanh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+358,Đảo hoang,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+359,Sa mạc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+360,Núi non,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+361,Thành phố,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+362,Đường phố,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+363,Giao thông,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+364,Văn phòng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+365,Trường học,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+366,Lớp học,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+367,Đời sống học sinh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+368,Công việc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+369,Nghề nghiệp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+370,Nhà cửa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+371,Phòng ngủ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+372,Nhà bếp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+373,Nhà hàng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+374,Quán cà phê,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+375,Quán trà sữa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+376,Cửa hàng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+377,Siêu thị,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+378,Trung tâm thương mại,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+379,Ẩm thực,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+380,Nấu ăn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+381,Đồ ăn nhanh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+382,Món tráng miệng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+383,Kẹo ngọt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+384,Trái cây,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+385,Rau củ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+386,Đồ uống,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+387,Trà sữa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+388,Cà phê,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+389,Nước ngọt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+390,Kem,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+391,Bánh mì,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+392,Bánh ngọt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+393,Pizza,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+394,Hamburger,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+395,Sushi,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+396,Món ăn Việt Nam,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+397,Đồ ăn đường phố,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+398,Vệ sinh nhà cửa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+399,Dọn dẹp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+400,Giặt giũ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+401,Rửa chén,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+402,Làm sạch,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+403,Sắp xếp đồ đạc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+404,Trang trí nhà cửa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+405,Xây dựng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+406,Kiến trúc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+407,Thiết kế nội thất,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+408,Khối vuông,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+409,Hình học,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+410,Không gian ba chiều,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+411,Thế giới khối hộp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+412,Thế giới điểm ảnh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+413,Thế giới mở,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+414,Sinh tồn trên đảo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+415,Sinh tồn trong rừng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+416,Phiêu lưu kỳ ảo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+417,Khoa học viễn tưởng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+418,Không gian vũ trụ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+419,Người ngoài hành tinh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+420,Robot,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+421,Máy móc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+422,Xe hơi,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+423,Xe đua,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+424,Mô tô,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+425,Xe tải,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+426,Xe buýt,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+427,Xe cảnh sát,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+428,Máy bay,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+429,Trực thăng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+430,Tàu hỏa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+431,Tàu thủy,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+432,Tàu chiến,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+433,Xe tăng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+434,Thể thao,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+435,Bóng đá,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+436,Bóng rổ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+437,Bóng bàn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+438,Bi-a,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+439,Đua xe,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+440,Đua thuyền,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+441,Đua mô tô,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+442,Bắn cung,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+443,Bắn súng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+444,Võ thuật,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+445,Âm nhạc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+446,Đàn piano,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+447,Nhịp điệu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+448,Nhạc điện tử,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+449,Âm thanh thiên nhiên,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+450,Tiếng mưa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+451,Tiếng nước,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+452,Tiếng gió,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+453,Tiếng chuông,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+454,Tiếng gõ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+455,Tiếng bàn phím,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+456,Âm thanh thư giãn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+457,Âm thanh ASMR,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+458,Đồ vật mềm mại,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+459,Chất lỏng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+460,Bong bóng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+461,Cát động học,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+462,Đất nặn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+463,Xà phòng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+464,Thủy tinh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+465,Gỗ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+466,Đá cuội,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+467,Pha màu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+468,Vẽ tranh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+469,Tô màu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+470,Nghệ thuật,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+471,Thủ công,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+472,Gấp giấy,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+473,Đồ chơi,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+474,Đồ chơi giảm căng thẳng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+475,Đồ vật kỳ lạ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+476,Thí nghiệm vui,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+477,Vật lý vui,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+478,Hiện tượng tự nhiên,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+479,Thời tiết,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+480,Mưa bão,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+481,Tuyết,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+482,Lửa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+483,Nước,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+484,Ánh sáng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+485,Bóng tối,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+486,Ma quái,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+487,Thây ma,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+488,Quái vật,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+489,Thợ săn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+490,Cảnh sát,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+491,Tội phạm,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+492,Điệp viên,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+493,Ninja,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+494,Hiệp sĩ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+495,Công chúa,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+496,Siêu anh hùng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+497,Người que,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+498,Nhân vật hoạt hình,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+499,Nhân vật dễ thương,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+500,Người nổi tiếng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+501,Tình bạn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+502,Tình yêu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+503,Hẹn hò,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+504,Đám cưới,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+505,Lễ hội,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+506,Giáng sinh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+507,Halloween,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+508,Tết,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+509,Mùa hè,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+510,Du lịch,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+511,Khám phá thế giới,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+512,Bản đồ thế giới,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+513,Quốc kỳ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+514,Địa lý,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+515,Lịch sử,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+516,Kiến thức tổng hợp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+517,Từ vựng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+518,Chữ cái,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+519,Con số,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+520,Màu sắc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+521,Hình dạng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+522,Toán học,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+523,Tiếng Anh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+524,Ngôn ngữ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+525,Câu đố mẹo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+526,Trí nhớ,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+527,Tư duy logic,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+528,Suy luận,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+529,Mật mã,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+530,Kho báu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+531,Kim cương,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+532,Vàng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+533,Tiền xu,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+534,Mua sắm,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+535,Săn giảm giá,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+536,Quản lý tiền,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+537,Kinh doanh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+538,Khởi nghiệp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+539,Quản lý nhà hàng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+540,Quản lý cửa hàng,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+541,Quản lý thành phố,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+542,Quản lý nông trại,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+543,Xây dựng đế chế,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+544,Chiến tranh,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+545,Quân đội,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+546,Phòng thủ tháp,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+547,Chiến thuật quân sự,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+548,Đấu trường sinh tồn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+549,Kẻ giả mạo,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+550,Phản bội,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+551,Điều tra bí ẩn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+552,Thoát hiểm,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+553,Mê cung,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+554,Cạm bẫy,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+555,Thử thách sinh tồn,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+556,Parkour,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+557,Vượt địa hình,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+558,Đường đua,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+559,Đường phố đông đúc,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+560,Kẹt xe,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+561,Văn hóa Việt Nam,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+562,Đời sống miền quê,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+563,Miền Tây,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+564,Ẩm thực đường phố Việt Nam,Chủ đề và sở thích,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+565,Vui nhộn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+566,Hài hước,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+567,Vô tri,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+568,Ngớ ngẩn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+569,Lầy lội,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+570,Tinh nghịch,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+571,Đáng yêu,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+572,Dễ thương,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+573,Ngộ nghĩnh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+574,Kỳ quặc,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+575,Khó đỡ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+576,Bất ngờ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+577,Hồi hộp,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+578,Căng thẳng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+579,Kịch tính,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+580,Thử thách,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+581,Gay cấn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+582,Bí ẩn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+583,Rùng rợn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+584,Kinh dị nhẹ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+585,Thư giãn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+586,Chill,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+587,Êm dịu,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+588,Bình yên,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+589,Xả stress,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+590,Giảm căng thẳng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+591,Gây nghiện,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+592,Cuốn hút,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+593,Thỏa mãn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+594,Đã mắt,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+595,Đã tai,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+596,Nhẹ nhàng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+597,Tối giản,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+598,Nhanh gọn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+599,Giải trí tức thì,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+600,Giết thời gian,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+601,Phù hợp giờ nghỉ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+602,Thích hợp giải lao,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+603,Phù hợp nhiều lứa tuổi,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+604,Dễ chơi,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+605,Khó thành thạo,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+606,Dễ làm quen,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+607,Khó nhằn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+608,Cần tập trung,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+609,Cần khéo léo,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+610,Cần phản xạ nhanh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+611,Cần tư duy,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+612,Cần ghi nhớ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+613,Cần quan sát,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+614,Cần phối hợp,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+615,Cần chính xác,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+616,Nhịp độ nhanh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+617,Nhịp độ chậm,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+618,Chơi thư thả,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+619,Chơi liên tục,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+620,Chơi nhiều lần,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+621,Có tính cạnh tranh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+622,Có tính may rủi,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+623,Có yếu tố bất ngờ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+624,Có thể chơi cùng bạn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+625,Có thể chơi theo nhóm,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+626,Có thể chơi một mình,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+627,Phong cách hoạt hình,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+628,Phong cách hoạt hình 3D,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+629,Phong cách điểm ảnh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+630,Phong cách khối vuông,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+631,Phong cách tối giản,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+632,Phong cách dễ thương,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+633,Phong cách chân thực,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+634,Phong cách vui nhộn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+635,Đồ họa 2D,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+636,Đồ họa 3D,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+637,Hình ảnh nhiều màu sắc,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+638,Hiệu ứng vật lý,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+639,Hiệu ứng chuyển động,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+640,Hiệu ứng âm thanh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+641,Âm thanh sống động,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+642,Âm thanh nhẹ nhàng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+643,Nhạc nền thư giãn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+644,Không khí vui vẻ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+645,Không khí kỳ bí,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+646,Không khí phiêu lưu,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+647,Không khí cạnh tranh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+648,Màn chơi ngắn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+649,Nhiều màn chơi,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+650,Độ khó tăng dần,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+651,Điểm số cao,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+652,Phá kỷ lục,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+653,Thi đấu tính giờ,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+654,Chơi lại không giới hạn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+655,Luật chơi đơn giản,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+656,Điều khiển đơn giản,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+657,Có bảng xếp hạng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+658,Có vật phẩm nâng cấp,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+659,Có nhân vật để mở khóa,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+660,Có bản đồ khám phá,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+661,Thế giới rộng lớn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+662,Màn chơi ngẫu nhiên,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+663,Kết quả ngẫu nhiên,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+664,Tạo nội dung ngẫu nhiên,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+665,Trải nghiệm nhập vai,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+666,Trải nghiệm mô phỏng,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+667,Trải nghiệm tương tác,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+668,Trải nghiệm thư giãn,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+669,Trải nghiệm âm thanh,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+670,Trải nghiệm sáng tạo,Cảm xúc và phong cách,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+671,Chơi trên máy tính,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+672,Chơi trên điện thoại,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+673,Chơi trên máy tính bảng,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+674,Chơi trên trình duyệt,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+675,Chơi trực tuyến,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+676,Chơi ngoại tuyến,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+677,Không cần tải về,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+678,Không cần cài đặt,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+679,Không cần đăng nhập,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+680,Trò chơi nền web,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+681,Trò chơi HTML5,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+682,Chơi bằng chuột,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+683,Chơi bằng bàn phím,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+684,Chơi bằng màn hình cảm ứng,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+685,Chơi bằng thao tác chạm,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+686,Chơi bằng thao tác vuốt,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+687,Chơi bằng tay cầm,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+688,Hỗ trợ máy tính,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+689,Hỗ trợ điện thoại,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+690,Hỗ trợ máy tính bảng,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+691,Tương thích nhiều thiết bị,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+692,Chơi toàn màn hình,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+693,Màn hình ngang,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+694,Màn hình dọc,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+695,Chế độ một người,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+696,Chế độ hai người,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+697,Chế độ ba người,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+698,Chế độ bốn người,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+699,Chế độ nhiều người,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+700,Chơi đơn,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+701,Chơi đôi,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+702,Chơi theo đội,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+703,Chơi hợp tác,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+704,Chơi đối kháng,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+705,Chơi cùng bạn bè,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+706,Chơi cùng gia đình,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+707,Chơi cùng cả lớp,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+708,Chơi tại chỗ,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+709,Chơi chung một thiết bị,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+710,Chơi luân phiên,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+711,Thi đấu cá nhân,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+712,Thi đấu đồng đội,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+713,Đấu một chọi một,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+714,Đấu hai chọi hai,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+715,Dành cho nhóm nhỏ,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+716,Dành cho nhóm đông,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+717,Trò chơi khởi động lớp học,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+718,Trò chơi sinh hoạt tập thể,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+719,Trò chơi phá băng,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+720,Trò chơi hoạt náo,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+721,Trò chơi chọn ngẫu nhiên,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+722,Trò chơi chia nhóm,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+723,Trò chơi chọn tên,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+724,Trò chơi vòng quay,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+725,Trò chơi bốc thăm,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+726,Trò chơi đua tốc độ trong lớp,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+727,Trò chơi hỏi đáp trong lớp,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+728,Trò chơi ôn tập kiến thức,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+729,Trò chơi kiểm tra nhanh,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+730,Trò chơi thuyết trình tương tác,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+731,Trò chơi dành cho giáo viên,Thiết bị và số người chơi,Gắn khi nội dung hoặc cách chơi của trò chơi phù hợp
+732,Minecraft,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+733,Among Us,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+734,Mario,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+735,Geometry Dash,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+736,Tetris,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+737,Suika Game,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+738,Fireboy và Watergirl,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+739,GTA,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+740,2048,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+741,Pong,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+742,Breakout,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+743,Duck Hunt,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+744,Little Alchemy,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+745,Sudoku,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+746,Cờ vua,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+747,Cờ caro,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+748,Cờ đam,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+749,Mạt chược,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+750,Solitaire,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+751,Bubble Shooter,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+752,Fruit Ninja,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+753,Hill Climb Racing,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+754,Stickman,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+755,Vượt chướng ngại kiểu parkour,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+756,Sinh tồn kiểu đấu trường,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+757,Thế giới khối vuông,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+758,Trốn tìm kẻ giả mạo,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+759,Xếp gạch kiểu cổ điển,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+760,Ghép trái cây kiểu Suika,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+761,Chạy vượt chướng ngại kiểu Mario,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+762,Nhảy theo nhịp kiểu Geometry Dash,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+763,Xây dựng và sinh tồn kiểu Minecraft,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng
+764,Suy luận tìm kẻ giả mạo kiểu Among Us,Thương hiệu / kiểu chơi tương đồng,Chỉ gắn khi lối chơi hoặc phong cách thực sự tương đồng

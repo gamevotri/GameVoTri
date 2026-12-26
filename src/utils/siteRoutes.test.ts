@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   APP_NAV_ROUTES,
+  HIDDEN_GAME_LIST_PATH,
+  SITE_ROUTES,
   buildAppUrl,
   getDocumentTitleForGame,
+  isHiddenGameListRoute,
   resolveAppPageFromLocation,
   resolveGameIdFromLocation,
   resolveRuntimeBaseUrl,
@@ -64,4 +67,22 @@ test('resolveGameIdFromLocation resolves dedicated game URLs without colliding w
   assert.equal(resolveGameIdFromLocation('/GameVoTri/gioi-thieu', '', '/GameVoTri/', valid), null);
   assert.equal(resolveGameIdFromLocation('/GameVoTri/khong-ton-tai', '', '/GameVoTri/', valid), null);
   assert.equal(getDocumentTitleForGame('Rắn Săn Mồi'), 'Rắn Săn Mồi — Game Vô Tri');
+});
+
+test('isHiddenGameListRoute resolves /gioi-thieu/danh-sach-game while staying excluded from public menus', () => {
+  assert.equal(isHiddenGameListRoute('/gioi-thieu/danh-sach-game', ''), true);
+  assert.equal(isHiddenGameListRoute('/gioi-thieu/danh-sach-game/', ''), true);
+  assert.equal(isHiddenGameListRoute('/GameVoTri/gioi-thieu/danh-sach-game', '', '/GameVoTri/'), true);
+  assert.equal(isHiddenGameListRoute('/GameVoTri/', '#/gioi-thieu/danh-sach-game', '/GameVoTri/'), true);
+  assert.equal(isHiddenGameListRoute('/GIOI-THIEU/DANH-SACH-GAME', ''), true);
+  assert.equal(isHiddenGameListRoute('/gioi-thieu', ''), false);
+  assert.equal(isHiddenGameListRoute('/', ''), false);
+  assert.equal(
+    APP_NAV_ROUTES.some((r) => r.path === HIDDEN_GAME_LIST_PATH),
+    false,
+  );
+  assert.equal(
+    SITE_ROUTES.some((r) => r.path === HIDDEN_GAME_LIST_PATH),
+    false,
+  );
 });

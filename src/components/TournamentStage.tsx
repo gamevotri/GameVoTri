@@ -340,7 +340,7 @@ export function TournamentStage({
             onClick={handleToggleFullscreen}
             aria-label="Thoát toàn màn hình"
             title="Thu nhỏ (Esc)"
-            className="absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-ink/75 hover:bg-ink text-white border border-white/15 text-xs font-medium shadow-md cursor-pointer whitespace-nowrap"
+            className="absolute top-3 right-3 z-30 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1a1917]/80 hover:bg-[#1a1917] text-white border border-white/15 text-xs font-medium shadow-md cursor-pointer whitespace-nowrap"
           >
             <Minimize2 className="w-3.5 h-3.5" />
             <span>Thu nhỏ</span>
@@ -442,7 +442,7 @@ export function TournamentStage({
                       }}
                       className={`px-3.5 py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         !isDraw && orderedIds[0] === p0.id
-                          ? 'bg-ink text-white border-ink'
+                          ? 'bg-ink text-paper border-ink'
                           : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                       }`}
                     >
@@ -458,7 +458,7 @@ export function TournamentStage({
                       onClick={() => setIsDraw(true)}
                       className={`px-3.5 py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         isDraw
-                          ? 'bg-ink text-white border-ink'
+                          ? 'bg-ink text-paper border-ink'
                           : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                       }`}
                     >
@@ -473,7 +473,7 @@ export function TournamentStage({
                       }}
                       className={`px-3.5 py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                         !isDraw && orderedIds[0] === p1.id
-                          ? 'bg-ink text-white border-ink'
+                          ? 'bg-ink text-paper border-ink'
                           : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                       }`}
                     >
@@ -521,7 +521,7 @@ export function TournamentStage({
                                   onClick={() => assignPlacement(rankSlot, candidate.id)}
                                   className={`px-2 py-1 rounded text-xs font-semibold border cursor-pointer transition-colors ${
                                     active
-                                      ? 'bg-ink text-white border-ink'
+                                      ? 'bg-ink text-paper border-ink'
                                       : 'bg-surface text-ink border-hairline hover:bg-surface-muted'
                                   }`}
                                 >
@@ -541,7 +541,7 @@ export function TournamentStage({
                       onClick={() => setIsDraw((prev) => !prev)}
                       className={`px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer whitespace-nowrap ${
                         isDraw
-                          ? 'bg-ink text-white border-ink'
+                          ? 'bg-ink text-paper border-ink'
                           : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                       }`}
                     >

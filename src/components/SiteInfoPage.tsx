@@ -235,7 +235,7 @@ export function SiteInfoPage({
               <button
                 type="button"
                 onClick={onBackHome}
-                className="w-full px-4 py-2.5 rounded-lg bg-ink hover:bg-[#2f2d29] text-white text-sm font-semibold transition-colors cursor-pointer"
+                className="w-full px-4 py-2.5 rounded-lg bg-ink hover:opacity-90 text-paper text-sm font-semibold transition-opacity cursor-pointer"
               >
                 Khám phá {stats.totalGames} trò chơi
               </button>

@@ -1,12 +1,19 @@
 import {
   collection,
   doc,
+  documentId,
+  getDoc,
   getDocs,
   limit,
   orderBy,
   query,
   runTransaction,
   serverTimestamp,
+  startAfter,
+  type DocumentData,
+  type Query,
+  type QueryDocumentSnapshot,
+  type QuerySnapshot,
 } from 'firebase/firestore';
 import type {GameStatEntry, RankingMode} from '../types';
 import {
@@ -17,10 +24,24 @@ import {
 import {db, handleFirestoreError, OperationType} from './firebase';
 
 const COLLECTION_NAME = 'gameStats';
+const STATS_CACHE_KEY = 'game_vo_tri_firestore_stats_cache_v1';
+const STATS_CACHE_TTL_MS = 10 * 60 * 1000;
+const MAX_LIST_PAGE_SIZE = 100;
+
+interface CachedStatsPayload {
+  savedAt: number;
+  stats: Record<string, GameStatEntry>;
+}
 
 function parseStatDoc(id: string, data: Record<string, unknown>): GameStatEntry {
-  const plays = typeof data.plays === 'number' && Number.isFinite(data.plays) ? Math.max(0, Math.floor(data.plays)) : 0;
-  const likes = typeof data.likes === 'number' && Number.isFinite(data.likes) ? Math.max(0, Math.floor(data.likes)) : 0;
+  const plays =
+    typeof data.plays === 'number' && Number.isFinite(data.plays)
+      ? Math.max(0, Math.floor(data.plays))
+      : 0;
+  const likes =
+    typeof data.likes === 'number' && Number.isFinite(data.likes)
+      ? Math.max(0, Math.floor(data.likes))
+      : 0;
   return {
     gameId: id,
     plays,
@@ -29,11 +50,50 @@ function parseStatDoc(id: string, data: Record<string, unknown>): GameStatEntry 
   };
 }
 
+function readStatsCache(): Record<string, GameStatEntry> | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = window.sessionStorage.getItem(STATS_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<CachedStatsPayload>;
+    if (
+      typeof parsed.savedAt !== 'number' ||
+      Date.now() - parsed.savedAt > STATS_CACHE_TTL_MS ||
+      !parsed.stats ||
+      typeof parsed.stats !== 'object'
+    ) {
+      return null;
+    }
+    return parsed.stats;
+  } catch {
+    return null;
+  }
+}
+
+function writeStatsCache(stats: Record<string, GameStatEntry>): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const payload: CachedStatsPayload = {
+      savedAt: Date.now(),
+      stats,
+    };
+    window.sessionStorage.setItem(STATS_CACHE_KEY, JSON.stringify(payload));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
+export function mergeStatsIntoCache(entries: Record<string, GameStatEntry>): void {
+  const existing = readStatsCache();
+  if (!existing) return;
+  writeStatsCache({...existing, ...entries});
+}
+
 export async function fetchTopGameStats(
   mode: RankingMode = 'score',
   maxItems = 50,
 ): Promise<Record<string, GameStatEntry>> {
-  const boundedLimit = Math.max(1, Math.min(100, Math.floor(maxItems)));
+  const boundedLimit = Math.max(1, Math.min(MAX_LIST_PAGE_SIZE, Math.floor(maxItems)));
   const field = mode === 'plays' ? 'plays' : mode === 'likes' ? 'likes' : 'score';
   try {
     const q = query(
@@ -46,7 +106,74 @@ export async function fetchTopGameStats(
     snapshot.forEach((docSnap) => {
       result[docSnap.id] = parseStatDoc(docSnap.id, docSnap.data() as Record<string, unknown>);
     });
+    mergeStatsIntoCache(result);
     return result;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, COLLECTION_NAME);
+  }
+}
+
+export async function fetchSingleGameStat(gameId: string): Promise<GameStatEntry | null> {
+  if (!isValidGameStatId(gameId)) return null;
+  const path = `${COLLECTION_NAME}/${gameId}`;
+  try {
+    const snap = await getDoc(doc(db, COLLECTION_NAME, gameId));
+    if (!snap.exists()) return null;
+    const entry = parseStatDoc(snap.id, snap.data() as Record<string, unknown>);
+    mergeStatsIntoCache({[entry.gameId]: entry});
+    return entry;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.GET, path);
+  }
+}
+
+export async function fetchAllGameStatsPaginated(options?: {
+  forceRefresh?: boolean;
+  onProgress?: (loadedCount: number) => void;
+}): Promise<Record<string, GameStatEntry>> {
+  if (!options?.forceRefresh) {
+    const cached = readStatsCache();
+    if (cached && Object.keys(cached).length > 0) {
+      return cached;
+    }
+  }
+
+  const allStats: Record<string, GameStatEntry> = {};
+  let lastDoc: QueryDocumentSnapshot | null = null;
+  let maxPages = 25;
+
+  try {
+    while (maxPages-- > 0) {
+      const q: Query<DocumentData> = lastDoc
+        ? query(
+            collection(db, COLLECTION_NAME),
+            orderBy(documentId()),
+            startAfter(lastDoc),
+            limit(MAX_LIST_PAGE_SIZE),
+          )
+        : query(
+            collection(db, COLLECTION_NAME),
+            orderBy(documentId()),
+            limit(MAX_LIST_PAGE_SIZE),
+          );
+
+      const snapshot: QuerySnapshot<DocumentData> = await getDocs(q);
+      if (snapshot.empty) break;
+
+      snapshot.forEach((docSnap: QueryDocumentSnapshot<DocumentData>) => {
+        allStats[docSnap.id] = parseStatDoc(
+          docSnap.id,
+          docSnap.data() as Record<string, unknown>,
+        );
+      });
+
+      options?.onProgress?.(Object.keys(allStats).length);
+      lastDoc = snapshot.docs[snapshot.docs.length - 1];
+      if (snapshot.size < MAX_LIST_PAGE_SIZE) break;
+    }
+
+    writeStatsCache(allStats);
+    return allStats;
   } catch (error) {
     handleFirestoreError(error, OperationType.LIST, COLLECTION_NAME);
   }
@@ -57,7 +184,7 @@ export async function recordGlobalPlay(gameId: string): Promise<GameStatEntry | 
   const docRef = doc(db, COLLECTION_NAME, gameId);
   const path = `${COLLECTION_NAME}/${gameId}`;
   try {
-    return await runTransaction(db, async (tx) => {
+    const saved = await runTransaction(db, async (tx) => {
       const snap = await tx.get(docRef);
       if (!snap.exists()) {
         const created: GameStatEntry = {
@@ -89,6 +216,8 @@ export async function recordGlobalPlay(gameId: string): Promise<GameStatEntry | 
         score: nextScore,
       };
     });
+    if (saved) mergeStatsIntoCache({[saved.gameId]: saved});
+    return saved;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }
@@ -102,7 +231,7 @@ export async function toggleGlobalLike(
   const docRef = doc(db, COLLECTION_NAME, gameId);
   const path = `${COLLECTION_NAME}/${gameId}`;
   try {
-    return await runTransaction(db, async (tx) => {
+    const saved = await runTransaction(db, async (tx) => {
       const snap = await tx.get(docRef);
       if (!snap.exists()) {
         if (!shouldLike) {
@@ -140,6 +269,8 @@ export async function toggleGlobalLike(
         score: nextScore,
       };
     });
+    if (saved) mergeStatsIntoCache({[saved.gameId]: saved});
+    return saved;
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, path);
   }

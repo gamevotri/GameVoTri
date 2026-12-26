@@ -257,7 +257,7 @@ export function TournamentView({
                     onClick={() => setPlayerCount(cnt)}
                     className={`py-2.5 rounded-lg border text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                       playerCount === cnt
-                        ? 'bg-ink text-white border-ink'
+                        ? 'bg-ink text-paper border-ink'
                         : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                     }`}
                   >
@@ -360,7 +360,7 @@ export function TournamentView({
                         onClick={() => setRoundCount(num)}
                         className={`py-2 rounded-lg border text-xs font-mono font-semibold cursor-pointer ${
                           roundCount === num
-                            ? 'bg-ink text-white border-ink'
+                            ? 'bg-ink text-paper border-ink'
                             : 'bg-paper text-ink border-hairline hover:bg-surface-muted'
                         }`}
                       >

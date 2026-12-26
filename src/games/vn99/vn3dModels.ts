@@ -239,10 +239,12 @@ export function buildPig3D(withInitialMud = true): PigRig {
       m.position.set(...sp.pos);
       m.scale.set(...sp.scale);
       if (sp.rot) m.rotation.set(...sp.rot);
+      const isStubborn = sp.variant !== 2;
       m.userData = {
         side: sp.side,
-        dirt: 1,
+        dirt: 1.2,
         soapBoost: 0,
+        stubborn: isStubborn,
         origScale: [...sp.scale],
         kindLabel: sp.kindLabel,
       };
